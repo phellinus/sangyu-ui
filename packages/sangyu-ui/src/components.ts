@@ -53,3 +53,5 @@ export { default as SyCarousel, SyCarouselItem } from './carousel';
 export type * from './carousel';
 export { default as SyVerify } from './verify';
 export type * from './verify';
+export { SySkeleton, SySkeletonLine, SySkeletonShape } from './skeleton';
+export type * from './skeleton';

@@ -29,6 +29,7 @@ import { tabsTokens } from './components/tabs';
 import { tagTokens } from './components/tag';
 import { tooltipTokens } from './components/tooltip';
 import { verifyTokens } from './components/verify';
+import { skeletonTokens } from './components/skeleton';
 
 const lightDefinition = {
 	base: lightBase,
@@ -64,6 +65,7 @@ const lightDefinition = {
 		tabs: tabsTokens,
 		carousel: carouselTokens,
 		verify: verifyTokens,
+		skeleton: skeletonTokens,
 	},
 };
 

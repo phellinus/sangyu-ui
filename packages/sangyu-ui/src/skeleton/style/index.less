@@ -1,0 +1,51 @@
+.sy-skeleton {
+  // 每个根组件重置继承值，嵌套骨架以自己的 animation 为准
+  --sy-skeleton-block-animation: none;
+}
+
+.sy-skeleton-block {
+  background-color: var(--sy-skeleton-fill);
+  border-radius: var(--sy-skeleton-radius);
+  animation: var(--sy-skeleton-block-animation, none);
+}
+
+.sy-skeleton-line {
+  display: grid;
+  row-gap: var(--sy-skeleton-line-spacing);
+}
+
+.sy-skeleton-line__row {
+  width: 100%;
+  height: var(--sy-skeleton-line-height);
+}
+
+.sy-skeleton-shape {
+  --sy-skeleton-shape-size: var(--sy-skeleton-shape-size-medium);
+
+  width: var(--sy-skeleton-shape-size);
+  height: var(--sy-skeleton-shape-size);
+
+  &--small {
+    --sy-skeleton-shape-size: var(--sy-skeleton-shape-size-small);
+  }
+
+  &--large {
+    --sy-skeleton-shape-size: var(--sy-skeleton-shape-size-large);
+  }
+
+  &--circle {
+    border-radius: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sy-skeleton--animated {
+    --sy-skeleton-block-animation: sy-skeleton-pulse var(--sy-skeleton-animation-duration) ease-in-out infinite;
+  }
+}
+
+@keyframes sy-skeleton-pulse {
+  50% {
+    background-color: var(--sy-skeleton-highlight);
+  }
+}
