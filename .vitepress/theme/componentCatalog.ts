@@ -197,6 +197,12 @@ export const componentCatalog: ComponentGroup[] = [
 		title: '反馈组件',
 		description: '补充说明、提示状态，在需要的时候给出回应。',
 		items: [
+            {
+                name: 'SySkeleton',
+                label: '骨架屏',
+                link: '/components/skeleton/',
+                description: '在内容加载时展示线型或图形占位。',
+            },
 			{
 				name: 'SyTooltip',
 				label: '文字提示',
