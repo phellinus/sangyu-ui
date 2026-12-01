@@ -58,7 +58,7 @@
 
 Skeleton 的填充色和圆角默认引用公共语义 Token，图形尺寸跟随语义层的控件高度。用 `ThemeProvider` 的 `tokens.components.skeleton` 可在局部覆盖默认值，例如通过 `:tokens="{ components: { skeleton: { lineHeight: '24px' } } }"` 设置默认行高。显式传入的 `line-height` 和 `line-spacing` 优先于主题值。
 
-| 组件 Token                                            | 用途                   |
+| <span class="skeleton-token-column">组件 Token</span> | 用途                   |
 | ----------------------------------------------------- | ---------------------- |
 | `fill`、`highlight`                                   | 占位填充色和动效高亮色 |
 | `radius`                                              | 线型和方形占位的圆角   |
@@ -67,3 +67,26 @@ Skeleton 的填充色和圆角默认引用公共语义 Token，图形尺寸跟�
 | `animationDuration`                                   | 动效周期               |
 
 根组件通过 `aria-busy` 表示加载状态，内置行和图形通过 `aria-hidden` 标记为装饰性占位。系统偏好减少动态效果时，占位以静态样式显示。
+
+<style scoped>
+table:has(.skeleton-token-column) {
+    display: table;
+}
+
+table:has(.skeleton-token-column) :is(th, td) {
+    min-width: 0;
+}
+
+table:has(.skeleton-token-column) th:first-child {
+    width: 56%;
+}
+
+table:has(.skeleton-token-column) td:first-child {
+    white-space: normal;
+}
+
+table:has(.skeleton-token-column) td:first-child code {
+    display: inline-block;
+    white-space: nowrap;
+}
+</style>
