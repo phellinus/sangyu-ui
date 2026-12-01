@@ -15,4 +15,16 @@ export default {
 	proseWrap: 'preserve',
 	htmlWhitespaceSensitivity: 'ignore',
 	endOfLine: 'auto',
+	overrides: [
+		{
+			files: [
+				'packages/sangyu-ui/src/skeleton/__tests__/skeleton.spec.ts',
+				'packages/sangyu-ui/src/skeleton/demos/line-demo.vue',
+				'packages/sangyu-ui/src/skeleton/demos/shape-demo.vue',
+				'packages/sangyu-ui/src/skeleton/demos/skeleton-demos.spec.ts',
+				'packages/sangyu-ui/src/skeleton/style/index.less',
+			],
+			options: { useTabs: false, semi: false },
+		},
+	],
 };
