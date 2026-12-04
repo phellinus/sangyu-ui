@@ -19,3 +19,23 @@ export const MESSAGE_ICONS = {
 	error: 'close-small',
 	loading: 'loading-four',
 } as const;
+
+/**
+ * 以默认图标表的键定义消息状态
+ */
+export type MessageType = keyof typeof MESSAGE_ICONS;
+
+/**
+ * 默认从顶部中央显示反馈
+ */
+export const DEFAULT_MESSAGE_POSITION: MessagePosition = 'top';
+
+/**
+ * 默认展示时长，单位为毫秒
+ */
+export const DEFAULT_MESSAGE_DURATION = 3000;
+
+/**
+ * 以零时长表示手动关闭
+ */
+export const PERSISTENT_MESSAGE_DURATION = 0;
