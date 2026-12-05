@@ -1,0 +1,55 @@
+.sy-ellipse-text {
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    width: max-content;
+    max-width: min(100%, var(--sy-ellipse-text-max-width, 100%));
+    vertical-align: baseline;
+    white-space: nowrap;
+
+    &__track,
+    &__content {
+        position: relative;
+        grid-area: 1 / 1;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    // 保留原文的自然宽度，让短文本可以随内容收缩
+    &__track {
+        visibility: hidden;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    &__source,
+    &__probe {
+        display: inline-block;
+        width: max-content;
+    }
+
+    // 探针的候选文本不能改变网格的固有尺寸
+    &__probe {
+        position: absolute;
+        inset: 0 auto auto 0;
+    }
+
+    &__content {
+        text-overflow: ellipsis;
+    }
+
+    &__tooltip {
+        width: max-content;
+        max-width: min(32rem, 90vw);
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    &__sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}

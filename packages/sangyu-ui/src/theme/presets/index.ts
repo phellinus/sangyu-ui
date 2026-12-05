@@ -11,6 +11,7 @@ import { checkboxGroupTokens, checkboxTokens } from './components/checkbox';
 import { collapseTokens } from './components/collapse';
 import { dividerTokens } from './components/divider';
 import { drawerTokens } from './components/drawer';
+import { ellipseTextTokens } from './components/ellipse-text';
 import { formTokens } from './components/form';
 import { inputTokens } from './components/input';
 import { layoutTokens } from './components/layout';
@@ -59,6 +60,7 @@ const lightDefinition = {
 		result: resultTokens,
 		progress: progressTokens,
 		tooltip: tooltipTokens,
+		ellipseText: ellipseTextTokens,
 		drawer: drawerTokens,
 		notification: notificationTokens,
 		table: tableTokens,

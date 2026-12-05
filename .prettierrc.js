@@ -23,6 +23,8 @@ export default {
 				'packages/sangyu-ui/src/skeleton/demos/shape-demo.vue',
 				'packages/sangyu-ui/src/skeleton/demos/skeleton-demos.spec.ts',
 				'packages/sangyu-ui/src/skeleton/style/index.less',
+				'packages/sangyu-ui/src/ellipse-text/**/*',
+				'packages/sangyu-ui/src/theme/presets/components/ellipse-text.ts',
 			],
 			options: { useTabs: false, semi: false },
 		},
