@@ -1,0 +1,109 @@
+.sy-message-stack {
+    position: fixed;
+    right: var(--sy-message-edge-offset);
+    left: var(--sy-message-edge-offset);
+    z-index: var(--sy-message-z-index);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sy-message-stack-gap);
+    pointer-events: none;
+
+    &[data-position^='top'] {
+        top: var(--sy-message-edge-offset);
+    }
+
+    &[data-position^='bottom'] {
+        bottom: var(--sy-message-edge-offset);
+        // 保持队列插入顺序，让最早一条贴近底边，后续消息向上堆叠
+        flex-direction: column-reverse;
+    }
+
+    &[data-position$='-left'] > .sy-message {
+        margin-right: auto;
+    }
+
+    &[data-position$='-right'] > .sy-message {
+        margin-left: auto;
+    }
+}
+
+.sy-message {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sy-message-content-gap);
+    box-sizing: border-box;
+    max-width: ~'min(100%, var(--sy-message-max-width))';
+    padding: var(--sy-message-padding-y) var(--sy-message-padding-x);
+    background: var(--sy-message-background);
+    border: 1px solid var(--sy-message-border-color);
+    border-radius: var(--sy-message-radius);
+    box-shadow: var(--sy-message-shadow);
+    color: var(--sy-message-color);
+    font-size: var(--sy-message-font-size);
+    line-height: 1.5;
+    pointer-events: auto;
+
+    &__icon {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        font-size: var(--sy-message-icon-size);
+        line-height: 1;
+    }
+
+    &[data-type='info'] &__icon {
+        color: var(--sy-message-info-color);
+    }
+
+    &[data-type='success'] &__icon {
+        color: var(--sy-message-success-color);
+    }
+
+    &[data-type='warning'] &__icon {
+        color: var(--sy-message-warning-color);
+    }
+
+    &[data-type='error'] &__icon {
+        color: var(--sy-message-error-color);
+    }
+
+    &[data-type='loading'] &__icon {
+        color: var(--sy-message-loading-color);
+    }
+
+    &__content {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    &__close {
+        display: inline-grid;
+        flex: none;
+        place-items: center;
+        width: var(--sy-message-close-size);
+        height: var(--sy-message-close-size);
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: var(--sy-message-radius);
+        color: var(--sy-message-close-color);
+        font: inherit;
+        cursor: pointer;
+
+        &:hover {
+            color: var(--sy-message-color);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--sy-message-focus-color);
+            outline-offset: 2px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sy-message .sy-icon--spin {
+        animation: none;
+    }
+}
