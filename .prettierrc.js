@@ -18,6 +18,8 @@ export default {
 	overrides: [
 		{
 			files: [
+				'packages/sangyu-ui/src/message/demos/**/*.{ts,vue}',
+				'packages/sangyu-ui/src/message/index.md',
 				'packages/sangyu-ui/src/skeleton/__tests__/skeleton.spec.ts',
 				'packages/sangyu-ui/src/skeleton/demos/line-demo.vue',
 				'packages/sangyu-ui/src/skeleton/demos/shape-demo.vue',

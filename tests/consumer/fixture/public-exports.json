@@ -14,6 +14,8 @@
 		"createNotification",
 		"SyNotification",
 		"SyNotificationContainer",
+		"SyMessage",
+		"createMessage",
 		"SyCard",
 		"SyCarousel",
 		"SyCarouselItem",
