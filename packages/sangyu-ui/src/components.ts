@@ -9,6 +9,7 @@ export { default as SyTable, SyTableColumn } from './table';
 export type * from './table';
 export { createNotification, default as SyNotification, SyNotificationContainer } from './notification';
 export type * from './notification';
+export * from './message';
 export { default as SyCard } from './card';
 export type * from './card';
 export { default as SyCollapse, SyCollapseItem } from './collapse';
