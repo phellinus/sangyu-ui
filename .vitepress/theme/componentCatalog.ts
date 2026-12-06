@@ -210,6 +210,12 @@ export const componentCatalog: ComponentGroup[] = [
 				description: '提供轻量补充信息，支持不同触发方式与位置。',
 			},
 			{
+				name: 'SyMessage',
+				label: '全局提示',
+				link: '/components/message/',
+				description: '在六个位置展示操作反馈，可按任务更新提示或手动关闭。',
+			},
+			{
 				name: 'SyNotification',
 				label: '通知',
 				link: '/components/notification/',

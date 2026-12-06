@@ -15,6 +15,7 @@ import { formTokens } from './components/form';
 import { inputTokens } from './components/input';
 import { layoutTokens } from './components/layout';
 import { menuTokens } from './components/menu';
+import { messageTokens } from './components/message';
 import { notificationTokens } from './components/notification';
 import { paginationTokens } from './components/pagination';
 import { progressTokens } from './components/progress';
@@ -46,6 +47,7 @@ const lightDefinition = {
 		select: selectTokens,
 		form: formTokens,
 		menu: menuTokens,
+		message: messageTokens,
 		pagination: paginationTokens,
 		breadcrumb: breadcrumbTokens,
 		step: stepTokens,
