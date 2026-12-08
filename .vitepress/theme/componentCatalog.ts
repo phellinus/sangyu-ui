@@ -106,6 +106,12 @@ export const componentCatalog: ComponentGroup[] = [
 				description: '展示结构化数据，支持固定列、滚动与自定义单元格。',
 			},
 			{
+				name: 'SyEllipseText',
+				label: '文本省略',
+				link: '/components/ellipse-text/',
+				description: '按单行宽度省略长文本，可保留文件后缀并查看全文。',
+			},
+			{
 				name: 'SyCard',
 				label: '卡片',
 				link: '/components/card/',

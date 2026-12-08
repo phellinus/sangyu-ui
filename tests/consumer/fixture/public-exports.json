@@ -6,6 +6,7 @@
 		"SyButton",
 		"SyInput",
 		"SyTooltip",
+		"SyEllipseText",
 		"SyVerify",
 		"SyTable",
 		"SyTableColumn",

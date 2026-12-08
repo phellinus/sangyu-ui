@@ -12,6 +12,8 @@ SyTable 是一个面向数据展示的表格组件，支持配置式列、声明
 
 <demo src="./demos/slots-table.vue"></demo>
 
+文件名列需要保留扩展名时，可以在单元格插槽中使用 `SyEllipseText`。例如将 `suffix-length` 设为 `4` 即可优先保留 `.pdf`，文件名被截断时可悬停或聚焦查看全文。[查看文件名省略示例](/components/ellipse-text/#在文件列表中保留扩展名)
+
 ## 固定列与表体滚动
 
 <demo src="./demos/fixed-table.vue"></demo>

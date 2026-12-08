@@ -5,6 +5,7 @@ export { default as SyInput } from './input';
 export type * from './input';
 export { default as SyTooltip } from './tooltip';
 export type * from './tooltip';
+export { SyEllipseText, type EllipseTextProps } from './ellipse-text';
 export { default as SyTable, SyTableColumn } from './table';
 export type * from './table';
 export { createNotification, default as SyNotification, SyNotificationContainer } from './notification';
