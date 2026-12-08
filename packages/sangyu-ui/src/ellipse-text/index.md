@@ -8,7 +8,22 @@
 
 <demo src="./demos/basic-demo.vue"></demo>
 
-在业务组件中从 `sangyu-ui` 具名导入 `SyEllipseText`，并在应用入口引入一次 `sangyu-ui/style.css`。
+### 在文件列表中保留扩展名
+
+下面的文件名最多占用 180px。`:suffix-length="4"` 为 `.pdf` 留出四个字符的位置，方便读者在列表中识别文件类型。
+
+```vue
+<script setup lang="ts">
+import { SyEllipseText } from 'sangyu-ui'
+import 'sangyu-ui/style.css'
+
+const fileName = '华东地区第四季度供应商报价汇总与修订记录.pdf'
+</script>
+
+<template>
+    <SyEllipseText :text="fileName" :max-width="180" :suffix-length="4" />
+</template>
+```
 
 ## 保留末尾五个字
 
