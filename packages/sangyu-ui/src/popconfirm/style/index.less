@@ -1,0 +1,45 @@
+.sy-popconfirm-layer {
+    z-index: var(--sy-popconfirm-z-index);
+}
+.sy-popconfirm {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    max-width: min(90vw, var(--sy-popconfirm-max-width));
+    padding: var(--sy-popconfirm-padding);
+    background: var(--sy-popconfirm-background);
+    border-radius: var(--sy-popconfirm-radius);
+    box-shadow: var(--sy-popconfirm-shadow);
+    color: var(--sy-popconfirm-color);
+    font-size: var(--sy-popconfirm-font-size);
+    overflow-wrap: anywhere;
+}
+.sy-popconfirm-arrow {
+    z-index: -1;
+    background: inherit;
+    pointer-events: none;
+    transform: rotate(45deg);
+}
+.sy-popconfirm-body,
+.sy-popconfirm-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sy-popconfirm-gap);
+}
+.sy-popconfirm-icon {
+    display: inline-flex;
+    color: var(--sy-popconfirm-info-color);
+}
+.sy-popconfirm-icon[data-type='success'] {
+    color: var(--sy-popconfirm-success-color);
+}
+.sy-popconfirm-icon[data-type='warning'] {
+    color: var(--sy-popconfirm-warning-color);
+}
+.sy-popconfirm-icon[data-type='error'] {
+    color: var(--sy-popconfirm-error-color);
+}
+.sy-popconfirm-actions {
+    justify-content: flex-end;
+    margin-top: var(--sy-popconfirm-gap);
+}
