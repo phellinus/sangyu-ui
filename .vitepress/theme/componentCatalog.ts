@@ -233,6 +233,12 @@ export const componentCatalog: ComponentGroup[] = [
 				link: '/components/drawer/',
 				description: '展开额外内容与操作，支持不同方向和焦点管理。',
 			},
+            {
+                name: 'Popconfirm',
+                label: '气泡确认框',
+                link: '/components/popconfirm/',
+                description: '在用户操作前提供确认提示，支持自定义内容和按钮。',
+            }
 		],
 	},
 ];
