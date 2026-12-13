@@ -61,7 +61,7 @@
 		"themeToVariables",
 		"ThemeProvider",
 		"useTheme",
-        "SyPopconfirm"
+		"SyPopconfirm"
 	],
 	"@sangyu-ui/icons": [
 		"SyIcon",
