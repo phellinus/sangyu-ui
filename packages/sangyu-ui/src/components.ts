@@ -56,3 +56,5 @@ export { default as SyVerify } from './verify';
 export type * from './verify';
 export { SySkeleton, SySkeletonLine, SySkeletonShape } from './skeleton';
 export type * from './skeleton';
+export { default as SyPopconfirm } from './popconfirm';
+export type * from './popconfirm';
