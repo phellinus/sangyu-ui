@@ -15,6 +15,8 @@ export interface PopoverProps {
 	trigger?: 'hover' | 'click' | 'focus' | 'contextMenu';
 	/** 相对触发器的首选方位 */
 	position?: keyof typeof POPCONFIRM_PLACEMENTS;
+	/** 是否显示指向触发器的箭头 */
+	showArrow?: boolean;
 	/** 标题插槽的后备文本 */
 	title?: string;
 	/** 内容插槽的后备文本 */

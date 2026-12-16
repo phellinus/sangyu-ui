@@ -16,5 +16,6 @@ export const POPOVER_DEFAULTS = {
 	defaultPopupVisible: false,
 	trigger: 'hover',
 	position: 'top',
+	showArrow: true,
 	panelLabel: '详细信息',
 } as const;
