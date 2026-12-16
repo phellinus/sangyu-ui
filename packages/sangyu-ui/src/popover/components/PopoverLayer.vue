@@ -6,6 +6,7 @@ import {
 	onMounted,
 	ref,
 	useTemplateRef,
+	watch,
 	watchEffect,
 	type CSSProperties,
 } from 'vue';
@@ -21,6 +22,7 @@ const props = defineProps<{
 	panelId: string;
 	label: string;
 	placement: Placement;
+	showArrow: boolean;
 	popupContainer?: PopoverProps['popupContainer'];
 	customStyle?: PopoverProps['customStyle'];
 }>();
@@ -31,18 +33,25 @@ const emit = defineEmits<{
 const theme = inject(themeContextKey, null);
 const scope = computed(() => getThemeScopeProps(theme));
 const panel = useTemplateRef<HTMLElement>('panel');
-const { reference, floating, floatingArrow, floatingStyles, middlewareData, resolvedPlacement } = useTooltipFloating(
-	{
-		get placement(): Placement {
-			return props.placement;
+const { reference, floating, floatingArrow, floatingStyles, middlewareData, resolvedPlacement, update } =
+	useTooltipFloating(
+		{
+			get placement(): Placement {
+				return props.placement;
+			},
+			get showArrow(): boolean {
+				return props.showArrow;
+			},
+			arrowSize: POPOVER_ARROW_HALF,
 		},
-		arrowSize: POPOVER_ARROW_HALF,
-	},
-	ref(true),
-);
+		ref(true),
+	);
 watchEffect((): void => {
 	reference.value = props.anchor;
 });
+// 重新显示箭头时，需要等模板引用就绪后再定位
+watch(floatingArrow, update, { flush: 'post' });
+
 const arrowStyle = computed(
 	(): CSSProperties => ({
 		...getArrowStyle(middlewareData.value, resolvedPlacement.value, POPOVER_ARROW_HALF),
@@ -108,7 +117,13 @@ onBeforeUnmount((): void => {
 				:aria-label="$slots.title ? undefined : label"
 				:style="customStyle"
 			>
-				<span ref="floatingArrow" class="sy-popover-arrow" aria-hidden="true" :style="arrowStyle" />
+				<span
+					v-if="showArrow"
+					ref="floatingArrow"
+					class="sy-popover-arrow"
+					aria-hidden="true"
+					:style="arrowStyle"
+				/>
 				<div v-if="$slots.title" :id="panelId + '-title'" class="sy-popover-title"><slot name="title" /></div>
 				<div><slot /></div>
 			</div>
