@@ -8,22 +8,30 @@ import SyArrowRightDown from './arrow-right-down.vue';
 import SyArrowRightUp from './arrow-right-up.vue';
 import SyArrowRight from './arrow-right.vue';
 import SyArrowUp from './arrow-up.vue';
+import SyBell from './bell.vue';
 import SyBill from './bill.vue';
 import SyBookMark from './book-mark.vue';
 import SyBookmarkOne from './bookmark-one.vue';
+import SyCalendar from './calendar.vue';
 import SyCamera from './camera.vue';
 import SyCheckOne from './check-one.vue';
 import SyCheckSmall from './check-small.vue';
 import SyCheck from './check.vue';
+import SyClock from './clock.vue';
 import SyCloseOne from './close-one.vue';
 import SyCloseSmall from './close-small.vue';
 import SyClose from './close.vue';
 import SyConfig from './config.vue';
+import SyCopy from './copy.vue';
 import SyDeleteTwo from './delete-two.vue';
 import SyDislikeTwo from './dislike-two.vue';
 import SyDislike from './dislike.vue';
+import SyDownload from './download.vue';
+import SyEdit from './edit.vue';
 import SyEqualizer from './equalizer.vue';
 import SyFemale from './female.vue';
+import SyFile from './file.vue';
+import SyFolder from './folder.vue';
 import SyHamburgerButton from './hamburger-button.vue';
 import SyHome from './home.vue';
 import SyHourglassFull from './hourglass-full.vue';
@@ -32,12 +40,15 @@ import SyLightning from './lightning.vue';
 import SyLike from './like.vue';
 import SyLoadingFour from './loading-four.vue';
 import SyLoading from './loading.vue';
+import SyLock from './lock.vue';
+import SyMail from './mail.vue';
 import SyMale from './male.vue';
 import SyMoreApp from './more-app.vue';
 import SyMoreOne from './more-one.vue';
 import SyMoreTwo from './more-two.vue';
 import SyMore from './more.vue';
 import SyPic from './pic.vue';
+import SyPlus from './plus.vue';
 import SyPower from './power.vue';
 import SyPreviewCloseOne from './preview-close-one.vue';
 import SyPreviewClose from './preview-close.vue';
@@ -63,6 +74,7 @@ import SyTips from './tips.vue';
 import SyTool from './tool.vue';
 import SyTranslate from './translate.vue';
 import SyUnlike from './unlike.vue';
+import SyUpload from './upload.vue';
 import SyWaterfallsH from './waterfalls-h.vue';
 import SyWaterfallsV from './waterfalls-v.vue';
 import SyZoomIn from './zoom-in.vue';
@@ -79,22 +91,30 @@ export const builtInIcons = {
 	'arrow-right-up': SyArrowRightUp,
 	'arrow-right': SyArrowRight,
 	'arrow-up': SyArrowUp,
+	bell: SyBell,
 	bill: SyBill,
 	'book-mark': SyBookMark,
 	'bookmark-one': SyBookmarkOne,
+	calendar: SyCalendar,
 	camera: SyCamera,
 	'check-one': SyCheckOne,
 	'check-small': SyCheckSmall,
 	check: SyCheck,
+	clock: SyClock,
 	'close-one': SyCloseOne,
 	'close-small': SyCloseSmall,
 	close: SyClose,
 	config: SyConfig,
+	copy: SyCopy,
 	'delete-two': SyDeleteTwo,
 	'dislike-two': SyDislikeTwo,
 	dislike: SyDislike,
+	download: SyDownload,
+	edit: SyEdit,
 	equalizer: SyEqualizer,
 	female: SyFemale,
+	file: SyFile,
+	folder: SyFolder,
 	'hamburger-button': SyHamburgerButton,
 	home: SyHome,
 	'hourglass-full': SyHourglassFull,
@@ -103,12 +123,15 @@ export const builtInIcons = {
 	like: SyLike,
 	'loading-four': SyLoadingFour,
 	loading: SyLoading,
+	lock: SyLock,
+	mail: SyMail,
 	male: SyMale,
 	'more-app': SyMoreApp,
 	'more-one': SyMoreOne,
 	'more-two': SyMoreTwo,
 	more: SyMore,
 	pic: SyPic,
+	plus: SyPlus,
 	power: SyPower,
 	'preview-close-one': SyPreviewCloseOne,
 	'preview-close': SyPreviewClose,
@@ -134,6 +157,7 @@ export const builtInIcons = {
 	tool: SyTool,
 	translate: SyTranslate,
 	unlike: SyUnlike,
+	upload: SyUpload,
 	'waterfalls-h': SyWaterfallsH,
 	'waterfalls-v': SyWaterfallsV,
 	'zoom-in': SyZoomIn,
@@ -151,22 +175,30 @@ export {
 	SyArrowRightUp,
 	SyArrowRight,
 	SyArrowUp,
+	SyBell,
 	SyBill,
 	SyBookMark,
 	SyBookmarkOne,
+	SyCalendar,
 	SyCamera,
 	SyCheckOne,
 	SyCheckSmall,
 	SyCheck,
+	SyClock,
 	SyCloseOne,
 	SyCloseSmall,
 	SyClose,
 	SyConfig,
+	SyCopy,
 	SyDeleteTwo,
 	SyDislikeTwo,
 	SyDislike,
+	SyDownload,
+	SyEdit,
 	SyEqualizer,
 	SyFemale,
+	SyFile,
+	SyFolder,
 	SyHamburgerButton,
 	SyHome,
 	SyHourglassFull,
@@ -175,12 +207,15 @@ export {
 	SyLike,
 	SyLoadingFour,
 	SyLoading,
+	SyLock,
+	SyMail,
 	SyMale,
 	SyMoreApp,
 	SyMoreOne,
 	SyMoreTwo,
 	SyMore,
 	SyPic,
+	SyPlus,
 	SyPower,
 	SyPreviewCloseOne,
 	SyPreviewClose,
@@ -206,6 +241,7 @@ export {
 	SyTool,
 	SyTranslate,
 	SyUnlike,
+	SyUpload,
 	SyWaterfallsH,
 	SyWaterfallsV,
 	SyZoomIn,

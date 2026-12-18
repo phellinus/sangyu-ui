@@ -18,6 +18,8 @@ export default {
 	overrides: [
 		{
 			files: [
+				'packages/icons/src/{bell,calendar,clock,copy,download,edit,file,folder,lock,mail,plus,sy-icon,upload}.vue',
+				'packages/icons/src/__tests__/icon-rendering.spec.ts',
 				'packages/sangyu-ui/src/message/demos/**/*.{ts,vue}',
 				'packages/sangyu-ui/src/message/index.md',
 				'packages/sangyu-ui/src/skeleton/__tests__/skeleton.spec.ts',
