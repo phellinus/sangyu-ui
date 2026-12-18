@@ -54,26 +54,29 @@ defineSlots<{
 	default?: () => unknown;
 }>();
 
-const normalizedSize = computed(() => {
-	if (typeof props.size === 'number') {
-		return `${props.size}px`;
+const normalizedSize = computed((): string => {
+	const size = String(props.size).trim();
+	// 数字字符串在插槽的 HTML 根元素上也需要显式的像素单位
+	if (/^(?:\d+\.?\d*|\.\d+)$/.test(size)) {
+		return `${size}px`;
 	}
 
-	return props.size || '1em';
+	return size || '1em';
 });
 
-const iconStyle = computed<CSSProperties>(() => {
+const iconStyle = computed((): CSSProperties => {
 	const size = normalizedSize.value;
+	// 字体相对长度只在字号上换算一次，百分比宽高仍由外层容器决定
+	const boxSize = size.includes('%') ? size : '1em';
 	const style: CSSProperties = {
 		fontSize: size,
+		width: boxSize,
+		height: boxSize,
 	};
 
 	if (props.color) {
 		style.color = getColor(props.color);
 	}
-
-	style.width = size;
-	style.height = size;
 
 	return style;
 });
