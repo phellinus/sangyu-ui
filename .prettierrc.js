@@ -19,6 +19,9 @@ export default {
 		{
 			files: [
 				'packages/icons/src/{bell,calendar,clock,copy,download,edit,file,folder,lock,mail,plus,sy-icon,upload}.vue',
+				'packages/icons/src/{archive,clipboard,filter,globe,inbox,link,map-pin,message-circle,minus,monitor}.vue',
+				'packages/icons/src/{moon,paperclip,printer,redo,send,sort,sun,undo,user,users}.vue',
+				'packages/icons/src/__tests__/catalog.spec.ts',
 				'packages/icons/src/__tests__/icon-rendering.spec.ts',
 				'packages/sangyu-ui/src/message/demos/**/*.{ts,vue}',
 				'packages/sangyu-ui/src/message/index.md',
