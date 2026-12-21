@@ -14,14 +14,14 @@
 
 ```vue
 <script setup lang="ts">
-import { SyEllipseText } from 'sangyu-ui'
-import 'sangyu-ui/style.css'
+import { SyEllipseText } from 'sangyu-ui';
+import 'sangyu-ui/style.css';
 
-const fileName = '华东地区第四季度供应商报价汇总与修订记录.pdf'
+const fileName = '华东地区第四季度供应商报价汇总与修订记录.pdf';
 </script>
 
 <template>
-    <SyEllipseText :text="fileName" :max-width="180" :suffix-length="4" />
+	<SyEllipseText :text="fileName" :max-width="180" :suffix-length="4" />
 </template>
 ```
 
