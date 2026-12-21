@@ -239,12 +239,12 @@ export const componentCatalog: ComponentGroup[] = [
 				link: '/components/popconfirm/',
 				description: '在用户操作前提供确认提示，支持自定义内容和按钮。',
 			},
-            {
-                name: 'SyPopover',
-                label: '气泡卡片',
-                link: '/components/popover/',
-                description: '在页面上展示额外内容，支持不同触发方式和位置。',
-            }
+			{
+				name: 'SyPopover',
+				label: '气泡卡片',
+				link: '/components/popover/',
+				description: '在页面上展示额外内容，支持不同触发方式和位置。',
+			},
 		],
 	},
 ];
