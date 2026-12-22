@@ -17,6 +17,7 @@ import { inputTokens } from './components/input';
 import { layoutTokens } from './components/layout';
 import { menuTokens } from './components/menu';
 import { messageTokens } from './components/message';
+import { modalTokens } from './components/modal';
 import { notificationTokens } from './components/notification';
 import { paginationTokens } from './components/pagination';
 import { progressTokens } from './components/progress';
@@ -64,6 +65,7 @@ const lightDefinition = {
 		tooltip: tooltipTokens,
 		ellipseText: ellipseTextTokens,
 		drawer: drawerTokens,
+		modal: modalTokens,
 		notification: notificationTokens,
 		table: tableTokens,
 		tabs: tabsTokens,
