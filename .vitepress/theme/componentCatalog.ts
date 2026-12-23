@@ -227,6 +227,12 @@ export const componentCatalog: ComponentGroup[] = [
 				link: '/components/notification/',
 				description: '在页面边缘传递消息，支持类型、位置与关闭控制。',
 			},
+            {
+                name: 'SyModal',
+                label: '模态框',
+                link: '/components/modal/',
+                description: '在页面上展示重要内容，支持自定义标题、按钮和尺寸。',
+            },
 			{
 				name: 'SyDrawer',
 				label: '抽屉',

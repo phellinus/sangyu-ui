@@ -1,0 +1,89 @@
+.sy-modal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--sy-modal-z-index);
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding: var(--sy-modal-viewport-gap);
+
+    &__mask {
+        position: absolute;
+        inset: 0;
+        background: var(--sy-modal-mask-background);
+    }
+
+    &__panel {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        width: min(100%, var(--sy-modal-width));
+        min-width: 0;
+        max-height: calc(100dvh - var(--sy-modal-viewport-gap) - var(--sy-modal-viewport-gap));
+        overflow: hidden;
+        border-radius: var(--sy-modal-radius);
+        background: var(--sy-modal-background);
+        box-shadow: var(--sy-modal-shadow);
+        color: var(--sy-modal-color);
+    }
+
+    &__header,
+    &__footer {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: var(--sy-modal-bar-gap);
+        padding: var(--sy-modal-bar-padding-block) var(--sy-modal-bar-padding-inline);
+    }
+
+    &__header {
+        justify-content: space-between;
+        border-bottom: 1px solid var(--sy-modal-border-color);
+    }
+
+    &__title {
+        margin: 0;
+        font-size: var(--sy-modal-title-font-size);
+        line-height: var(--sy-modal-title-line-height);
+        overflow-wrap: anywhere;
+    }
+
+    &__close {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: var(--sy-modal-close-size);
+        height: var(--sy-modal-close-size);
+        padding: 0;
+        border: 0;
+        border-radius: var(--sy-modal-close-radius);
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    &__close:hover:enabled {
+        background: var(--sy-modal-close-hover-background);
+    }
+
+    &__close:focus-visible,
+    &__panel:focus-visible {
+        outline: var(--sy-modal-focus-width) solid var(--sy-modal-focus-color);
+        outline-offset: calc(0px - var(--sy-modal-focus-width));
+    }
+
+    &__body {
+        min-height: 0;
+        padding: var(--sy-modal-body-padding);
+        overflow: auto;
+        overscroll-behavior: contain;
+        overflow-wrap: anywhere;
+    }
+
+    &__footer {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        border-top: 1px solid var(--sy-modal-border-color);
+    }
+}

@@ -32,7 +32,7 @@ export type SelectTokens = WithOptionalKeys<Components['select'], 'triggerHeight
 export interface ThemeTokens {
 	base: BaseTokens;
 	semantic: SemanticTokens;
-	components: WithOptionalKeys<Omit<Components, 'select'>, 'ellipseText'> & { select: SelectTokens };
+	components: WithOptionalKeys<Omit<Components, 'select'>, 'ellipseText' | 'modal'> & { select: SelectTokens };
 }
 
 type DeepPartial<T> = T extends string | TokenReference<string> ? T : { [Key in keyof T]?: DeepPartial<T[Key]> };
