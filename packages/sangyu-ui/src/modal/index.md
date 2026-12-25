@@ -32,12 +32,12 @@
 
 | 选择         | 本次生效的设置                 | 正文留白 | 标题栏上下留白 |
 | ------------ | ------------------------------ | -------- | -------------- |
-| 默认         | 项目预设                       | 16px     | 16px           |
-| 覆盖基础层   | `base.spacing.md`              | 28px     | 28px           |
-| 再覆盖语义层 | `semantic.spacing.md`          | 22px     | 22px           |
-| 再覆盖组件层 | `components.modal.bodyPadding` | 10px     | 22px           |
+| 默认         | 项目预设                       | 16px     | 12px           |
+| 覆盖基础层   | `base.spacing.md`              | 28px     | 24px           |
+| 再覆盖语义层 | `semantic.spacing.md`          | 22px     | 18px           |
+| 再覆盖组件层 | `components.modal.bodyPadding` | 10px     | 18px           |
 
-同一示例还通过 `components.modal.width` 将默认宽度从 `30rem` 改为 `25rem`。
+同一示例还通过 `components.modal.width` 将默认宽度从 `32rem` 改为 `25rem`。标题栏的上下留白可用 `components.modal.headerPaddingBlock` 单独设置。页脚向正文投射柔和阴影，可通过 `components.modal.footerShadow` 调整或设为 `'none'`。
 
 ## API
 
