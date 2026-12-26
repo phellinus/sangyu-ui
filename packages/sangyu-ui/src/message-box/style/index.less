@@ -1,0 +1,67 @@
+.sy-modal__panel.sy-message-box {
+    width: min(100%, var(--sy-message-box-width, 23rem));
+    border-radius: var(--sy-message-box-radius, var(--sy-radius-lg));
+
+    .sy-modal__header,
+    .sy-modal__body,
+    .sy-modal__footer {
+        padding-inline: var(--sy-message-box-padding, var(--sy-spacing-lg));
+    }
+
+    .sy-modal__header {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
+    .sy-modal__footer {
+        justify-content: center;
+        gap: var(--sy-message-box-gap, var(--sy-spacing-md));
+        border-top: 0;
+    }
+
+    .sy-modal__body {
+        padding-block: var(--sy-message-box-gap, var(--sy-spacing-md));
+    }
+}
+
+.sy-message-box {
+    &__title {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--sy-spacing-sm);
+    }
+
+    &__warning {
+        flex: none;
+        color: var(--sy-message-box-warning-color, var(--sy-color-warning));
+    }
+
+    &__body {
+        display: grid;
+        gap: var(--sy-message-box-gap, var(--sy-spacing-md));
+    }
+
+    &__message {
+        color: var(--sy-message-box-message-color, var(--sy-color-text-secondary));
+        overflow-wrap: anywhere;
+    }
+
+    &__error,
+    &__pending {
+        margin: 0;
+        font-size: var(--sy-font-size-sm);
+    }
+
+    &__pending {
+        color: var(--sy-message-box-message-color, var(--sy-color-text-secondary));
+    }
+
+    &__error {
+        color: var(--sy-message-box-error-color, var(--sy-color-error));
+    }
+
+    &__cancel {
+        --sy-button-color: var(--sy-message-box-cancel-background, var(--sy-color-bg));
+        --sy-button-filled-text-color: var(--sy-message-box-cancel-color, var(--sy-color-text));
+    }
+}
