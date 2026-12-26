@@ -55,6 +55,7 @@
 	}
 
 	&__close {
+		position: relative;
 		display: grid;
 		flex: none;
 		place-items: center;
@@ -78,8 +79,18 @@
 
 	&__close:focus-visible,
 	&__panel:focus-visible {
-		outline: var(--sy-modal-focus-width) solid var(--sy-modal-focus-color);
-		outline-offset: calc(0px - var(--sy-modal-focus-width));
+		outline: none;
+	}
+
+	&__close:focus-visible::after,
+	&__panel:focus-visible::after {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		border: var(--sy-modal-focus-width) solid var(--sy-modal-focus-color);
+		border-radius: inherit;
+		pointer-events: none;
+		content: '';
 	}
 
 	&__body {
