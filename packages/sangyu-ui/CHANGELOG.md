@@ -1,5 +1,16 @@
 # sangyu-ui
 
+## 0.3.0
+
+### Minor Changes
+
+- 068cd6f: 新增 Popover 气泡卡片、Modal 对话框和 MessageBox 消息弹窗，扩充内置 SVG 图标。
+
+### Patch Changes
+
+- Updated dependencies [068cd6f]
+    - @sangyu-ui/icons@0.2.0
+
 ## 0.2.0
 
 ### Minor Changes
