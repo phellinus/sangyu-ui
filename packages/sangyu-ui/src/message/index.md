@@ -3,10 +3,10 @@
 保存成功、上传进行中或请求失败时，可以调用 `SyMessage` 显示一条简短反馈。应用入口引入一次组件库样式，业务代码从 `sangyu-ui` 按需导入服务。
 
 ```ts
-import { SyMessage } from 'sangyu-ui'
-import 'sangyu-ui/style.css'
+import { SyMessage } from 'sangyu-ui';
+import 'sangyu-ui/style.css';
 
-SyMessage.success('草稿已保存')
+SyMessage.success('草稿已保存');
 ```
 
 ## 基础用法
@@ -56,15 +56,15 @@ SyMessage.success('草稿已保存')
 
 ```vue
 <script setup lang="ts">
-import { getCurrentInstance, onUnmounted } from 'vue'
-import { SyButton, createMessage } from 'sangyu-ui'
+import { getCurrentInstance, onUnmounted } from 'vue';
+import { SyButton, createMessage } from 'sangyu-ui';
 
-const message = createMessage(getCurrentInstance()?.appContext)
-onUnmounted((): void => message.clear())
+const message = createMessage(getCurrentInstance()?.appContext);
+onUnmounted((): void => message.clear());
 </script>
 
 <template>
-    <SyButton @click="message.info('筛选条件已应用')">应用筛选</SyButton>
+	<SyButton @click="message.info('筛选条件已应用')">应用筛选</SyButton>
 </template>
 ```
 

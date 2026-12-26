@@ -57,5 +57,6 @@ export function useTooltipFloating(props: Readonly<TooltipProps>, visible: { val
 		floatingStyles,
 		middlewareData,
 		resolvedPlacement,
+		update,
 	};
 }

@@ -6,13 +6,15 @@
 
 一个基于 Vue 3 和 TypeScript 开发的组件库，提供常用界面组件、独立图标包、完整类型声明和 CSS Variables 主题能力。
 
+[使用指南](./docs/introduce/index.md) · [组件概览](./docs/components/index.md) · [主题变量](./docs/introduce/theme.md)
+
 ## 特性
 
 - 基于 Vue 3.5 和 TypeScript 开发
-- 提供 22 个常用组件和图标能力
+- 覆盖基础布局、表单输入、数据展示、导航和操作反馈
 - 支持完整引入和组件按需导入
 - 提供完整的 TypeScript 类型声明
-- 使用 CSS Variables 定制主题
+- 使用 CSS Variables 定制主题，内置亮色和暗色预设
 - 提供独立的 `@sangyu-ui/icons` 图标包
 - 使用 Vitest 进行组件单元测试
 - 使用 VitePress 构建组件文档
@@ -245,7 +247,7 @@ import './styles/sangyu-theme.css';
 }
 ```
 
-更多配置请查看[主题变量文档](./docs/introduce/theme.md)。
+也可以用 `ThemeProvider` 在指定区域切换亮暗主题，或覆盖基础、语义和组件层 Token。[主题变量文档](./docs/introduce/theme.md)
 
 ## 组件完成情况
 
@@ -253,6 +255,9 @@ import './styles/sangyu-theme.css';
 
 - [x] Button 按钮
 - [x] Divider 分割线
+- [x] Icon 图标
+- [x] Layout 布局
+- [x] Space 间距
 
 ### 表单组件
 
@@ -267,6 +272,9 @@ import './styles/sangyu-theme.css';
 
 - [x] Table 表格
 - [x] Card 卡片
+- [x] Carousel 轮播
+- [x] Collapse 折叠面板
+- [x] EllipseText 文本省略
 - [x] Tag 标签
 - [x] Avatar 头像
 - [x] Progress 进度条
@@ -278,28 +286,37 @@ import './styles/sangyu-theme.css';
 - [x] Menu 菜单
 - [x] Steps 步骤条
 - [x] Pagination 分页器
+- [x] Tabs 标签页
+- [x] Verify 滑动验证
 
 ### 反馈组件
 
 - [x] Tooltip 文字提示
 - [x] Notification 通知
 - [x] Drawer 抽屉
-
-### 其他
-
-- [x] Icon 图标
+- [x] Message 全局提示
+- [x] Modal 对话框
+- [x] MessageBox 消息弹窗
+- [x] Popconfirm 气泡确认框
+- [x] Popover 气泡卡片
+- [x] Skeleton 骨架屏
 
 ## 后续计划
 
-- [ ] Dialog 对话框
-- [ ] Message 消息提示
+### 优先开发日期与时间选择组件
+
+- [ ] TimePicker 时间选择器，用于选择具体时刻
+- [ ] TimeSelect 时间选项选择器，按起止时间和步长提供可选时刻
+- [ ] DatePicker 日期选择器，覆盖单日和日期范围
+- [ ] DateTimePicker 日期时间选择器，将日期与时刻组合选择
+
+先实现 TimePicker 和 TimeSelect，再扩展日期选择与日期时间组合选择。同步补齐禁用与可选范围、键盘操作、表单校验、亮暗主题示例及组件测试。
+
+### 其他计划
+
 - [ ] Upload 上传
-- [ ] Tabs 标签页
-- [ ] DatePicker 日期选择器
 - [ ] Tree 树形控件
-- [ ] Skeleton 骨架屏
 - [ ] 组件样式按需引入
-- [ ] 暗色主题
 - [ ] 在线组件演练场
 
 ## 相关包

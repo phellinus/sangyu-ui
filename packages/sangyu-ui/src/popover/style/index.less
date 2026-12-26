@@ -1,0 +1,30 @@
+.sy-popover-layer {
+	z-index: var(--sy-popover-z-index);
+}
+
+.sy-popover {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	max-width: min(90vw, var(--sy-popover-max-width));
+	padding: var(--sy-popover-padding);
+	border-radius: var(--sy-popover-radius);
+	background: var(--sy-popover-background);
+	box-shadow: var(--sy-popover-shadow);
+	color: var(--sy-popover-color);
+	font-size: var(--sy-popover-font-size);
+	overflow-wrap: anywhere;
+}
+
+.sy-popover-title {
+	margin-bottom: var(--sy-popover-gap);
+	color: var(--sy-popover-title-color);
+	font-weight: bold;
+}
+
+.sy-popover-arrow {
+	z-index: -1;
+	background: inherit;
+	transform: rotate(45deg);
+	pointer-events: none;
+}

@@ -59,3 +59,8 @@ export { SySkeleton, SySkeletonLine, SySkeletonShape } from './skeleton';
 export type * from './skeleton';
 export { default as SyPopconfirm } from './popconfirm';
 export type * from './popconfirm';
+export { default as SyPopover } from './popover';
+export type * from './popover';
+export { default as SyModal } from './modal';
+export type * from './modal';
+export * from './message-box';
