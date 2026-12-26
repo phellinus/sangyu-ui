@@ -227,12 +227,12 @@ export const componentCatalog: ComponentGroup[] = [
 				link: '/components/notification/',
 				description: '在页面边缘传递消息，支持类型、位置与关闭控制。',
 			},
-            {
-                name: 'SyModal',
-                label: '模态框',
-                link: '/components/modal/',
-                description: '在页面上展示重要内容，支持自定义标题、按钮和尺寸。',
-            },
+			{
+				name: 'SyModal',
+				label: '模态框',
+				link: '/components/modal/',
+				description: '在页面上展示重要内容，支持自定义标题、按钮和尺寸。',
+			},
 			{
 				name: 'SyDrawer',
 				label: '抽屉',
@@ -251,12 +251,12 @@ export const componentCatalog: ComponentGroup[] = [
 				link: '/components/popover/',
 				description: '在页面上展示额外内容，支持不同触发方式和位置。',
 			},
-            {
-                name: 'SyMessageBox',
-                label: '消息弹窗',
-                link: '/components/message-box/',
-                description: '提供消息提示与确认操作，支持自定义内容和按钮。',
-            }
+			{
+				name: 'SyMessageBox',
+				label: '消息弹窗',
+				link: '/components/message-box/',
+				description: '提供消息提示与确认操作，支持自定义内容和按钮。',
+			},
 		],
 	},
 ];
