@@ -6,3 +6,28 @@ overrides:
     'cross-spawn@>=7.0.0 <7.1.2': 7.1.2
     'flatted@>=3.0.0 <3.4.2': 3.4.2
     'source-map-js@>=1.0.0 <1.2.2': 1.2.2
+    'lodash@>=4.0.0 <4.18.1': 4.18.1
+    'brace-expansion@>=1.0.0 <1.1.22': 1.1.22
+    'brace-expansion@>=2.0.0 <2.1.8': 2.1.8
+    'brace-expansion@>=5.0.0 <5.1.6': 5.1.6
+    'minimatch@>=3.0.0 <3.1.5': 3.1.5
+    'minimatch@>=9.0.0 <11.0.8': 11.0.28
+    'vite-plugin-vitepress-demo@2.2.1>htmlparser2': 12.0.0
+    'htmlparser2@12.0.0>domutils': 4.1.2
+    'js-cookie@>=3.0.0 <3.0.8': 3.0.8
+    'browserslist@>=4.0.0 <4.28.7': 4.28.7
+    'js-yaml@>=4.0.0 <4.3.3': 4.3.3
+    'preact@>=10.27.0 <10.27.3': 10.27.3
+    'mdast-util-to-hast@>=13.0.0 <13.2.1': 13.2.1
+    'ajv@>=6.0.0 <6.14.0': 6.14.0
+    'esbuild@>=0.27.3 <0.28.1': 0.28.1
+    'undici@>=7.0.0 <7.30.1': 7.30.1
+    '@babel/core@>=7.0.0 <7.29.6': 7.29.6
+    'postcss-selector-parser@>=6.0.0 <6.1.6': 6.1.6
+    '@humanfs/node@>=0.16.0 <0.16.8': 0.16.8
+    'fast-uri@>=3.0.0 <3.1.9': 3.1.9
+    'js-beautify@1.15.4>glob': 14.0.6
+    'semver@>=5.0.0 <5.7.3': 5.7.3
+    'semver@>=6.0.0 <6.3.2': 6.3.2
+    'semver@>=7.0.0 <7.8.6': 7.8.6
+    'parse5@>=8.0.0 <8.1.1': 8.1.1
