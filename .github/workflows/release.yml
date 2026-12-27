@@ -16,6 +16,7 @@ jobs:
         runs-on: ubuntu-latest
         outputs:
             mode: ${{ steps.select.outputs.mode }}
+            publish-plan-artifact-id: ${{ steps.select.outputs.publish-plan-artifact-id }}
         steps:
             - uses: actions/checkout@v7
             - uses: actions/setup-node@v7
@@ -52,7 +53,10 @@ jobs:
                   version-script: pnpm run release:version
                   pr-title: 'chore: version packages'
     pack:
+        needs: select-mode
         runs-on: ubuntu-latest
+        outputs:
+            pack-dir-artifact-id: ${{ steps.pack.outputs.pack-dir-artifact-id }}
         permissions:
             contents: read
 
@@ -68,18 +72,11 @@ jobs:
             - run: pnpm install --frozen-lockfile
             - run: pnpm check
 
-            - name: Pack npm packages
-              run: |
-                  mkdir -p release-tarballs
-                  cd packages/icons
-                  pnpm pack --out ../../release-tarballs/icons.tgz
-                  cd ../sangyu-ui
-                  pnpm pack --out ../../release-tarballs/ui.tgz
-
-            - uses: actions/upload-artifact@v4
+            - id: pack
+              if: needs.select-mode.outputs.mode == 'publish'
+              uses: changesets/action/pack@v2.1.2
               with:
-                  name: npm-tarballs
-                  path: release-tarballs/*.tgz
+                  publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
     publish:
         needs: [select-mode, pack]
         if: needs.select-mode.outputs.mode == 'publish'
@@ -104,4 +101,4 @@ jobs:
 
             - uses: changesets/action/publish@v2.1.2
               with:
-                  script: pnpm exec changeset publish
+                  pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
