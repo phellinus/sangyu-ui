@@ -1,12 +1,12 @@
 import { toCSSValue } from '../../css';
-import { semantic } from '../values';
+import { base, semantic } from '../values';
 
 export const notificationTokens = {
 	infoColor: semantic('semantic.color.primary'),
 	successColor: semantic('semantic.color.success'),
 	warningColor: semantic('semantic.color.warning'),
 	errorColor: semantic('semantic.color.error'),
-	zIndex: '1000',
+	zIndex: base('base.layer.overlay'),
 	hostMinWidth: '58px',
 	positionTop: '20px',
 	positionRight: '24px',

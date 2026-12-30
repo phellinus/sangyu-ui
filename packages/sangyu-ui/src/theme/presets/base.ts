@@ -6,6 +6,8 @@ const commonBase = {
 };
 
 export const lightBase = {
+	motion: { spinDuration: '0.7s' },
+	layer: { overlay: '1000', popup: '1010' },
 	...commonBase,
 	shadow: {
 		control: '0 1px 2px 0 #0000000d',

@@ -1,4 +1,4 @@
-import { semantic } from '../values';
+import { base, semantic } from '../values';
 
 /**
  * 定义气泡卡片的主题默认值
@@ -13,5 +13,5 @@ export const popoverTokens = {
 	fontSize: semantic('semantic.fontSize.md'),
 	shadow: semantic('semantic.shadow.popover'),
 	maxWidth: '24rem',
-	zIndex: '1010',
+	zIndex: base('base.layer.popup'),
 };

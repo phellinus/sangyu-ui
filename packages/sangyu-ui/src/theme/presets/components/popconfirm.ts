@@ -1,4 +1,4 @@
-import { semantic } from '../values';
+import { base, semantic } from '../values';
 
 /** 定义确认气泡在两套主题中的默认外观 */
 export const popconfirmTokens = {
@@ -14,5 +14,5 @@ export const popconfirmTokens = {
 	fontSize: semantic('semantic.fontSize.md'),
 	shadow: semantic('semantic.shadow.popover'),
 	maxWidth: '24rem',
-	zIndex: '1010',
+	zIndex: base('base.layer.popup'),
 };

@@ -19,7 +19,8 @@ export type SemanticTokenPath = `semantic.${TokenPaths<ThemeDefinition['semantic
 export type SemanticValue = string | TokenReference<BaseTokenPath>;
 export type ComponentValue = string | TokenReference<BaseTokenPath | SemanticTokenPath>;
 
-export type BaseTokens = TokenValues<ThemeDefinition['base'], string>;
+/** 保存主题基础值，共享动效和层级对已有自定义预设可选 */
+export type BaseTokens = WithOptionalKeys<TokenValues<ThemeDefinition['base'], string>, 'motion' | 'layer'>;
 
 type SemanticDefinition = TokenValues<ThemeDefinition['semantic'], SemanticValue>;
 export type SemanticTokens = Omit<SemanticDefinition, 'control'> & {
@@ -32,7 +33,10 @@ export type SelectTokens = WithOptionalKeys<Components['select'], 'triggerHeight
 export interface ThemeTokens {
 	base: BaseTokens;
 	semantic: SemanticTokens;
-	components: WithOptionalKeys<Omit<Components, 'select'>, 'ellipseText' | 'modal'> & { select: SelectTokens };
+	components: WithOptionalKeys<
+		Omit<Components, 'select'>,
+		'ellipseText' | 'modal' | 'messageBox' | 'popconfirm' | 'popover'
+	> & { select: SelectTokens };
 }
 
 type DeepPartial<T> = T extends string | TokenReference<string> ? T : { [Key in keyof T]?: DeepPartial<T[Key]> };

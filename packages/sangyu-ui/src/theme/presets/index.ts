@@ -16,10 +16,13 @@ import { formTokens } from './components/form';
 import { inputTokens } from './components/input';
 import { layoutTokens } from './components/layout';
 import { menuTokens } from './components/menu';
+import { messageBoxTokens } from './components/message-box';
 import { messageTokens } from './components/message';
 import { modalTokens } from './components/modal';
 import { notificationTokens } from './components/notification';
 import { paginationTokens } from './components/pagination';
+import { popconfirmTokens } from './components/popconfirm';
+import { popoverTokens } from './components/popover';
 import { progressTokens } from './components/progress';
 import { radioButtonTokens, radioGroupTokens, radioTokens } from './components/radio';
 import { resultTokens } from './components/result';
@@ -50,6 +53,9 @@ const lightDefinition = {
 		form: formTokens,
 		menu: menuTokens,
 		message: messageTokens,
+		messageBox: messageBoxTokens,
+		popconfirm: popconfirmTokens,
+		popover: popoverTokens,
 		pagination: paginationTokens,
 		breadcrumb: breadcrumbTokens,
 		step: stepTokens,

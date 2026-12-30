@@ -4,7 +4,7 @@ import { semantic } from '../values';
  * 定义消息弹窗可在 ThemeProvider 覆盖的组件 Token
  */
 export const messageBoxTokens = {
-	width: semantic('semantic.controlWidth.compactDialog'),
+	width: '23rem',
 	gap: semantic('semantic.spacing.md'),
 	padding: semantic('semantic.spacing.lg'),
 	radius: semantic('semantic.radius.lg'),

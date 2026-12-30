@@ -1,10 +1,10 @@
 import { toCSSValue } from '../../css';
-import { component, mix, semantic } from '../values';
+import { base, component, mix, semantic } from '../values';
 
 /** 定义对话框的主题接口，共享视觉值引用语义层，专用值在此设置默认值 */
 export const modalTokens = {
 	width: '32rem',
-	zIndex: '1000',
+	zIndex: base('base.layer.overlay'),
 	maskBackground: 'rgb(0 0 0 / 44%)',
 	viewportGap: semantic('semantic.spacing.md'),
 	background: semantic('semantic.color.surface'),

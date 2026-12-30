@@ -45,6 +45,16 @@ export const toCSSValue = (value: string | TokenReference<string>): string => {
  * 将基础、语义和组件三层 Token 展开为 CSS 变量表
  */
 export const themeToVariables = (theme: ThemeTokens): CSSVariables => {
+	return tokenTreeToVariables({ base: theme.base, semantic: theme.semantic, components: theme.components });
+};
+
+/**
+ * 将指定 Token 子树展开为 CSS 变量表
+ * @param tree 保留原始层级路径的 Token 子树
+ * @returns 子树中的 CSS 变量和默认值
+ * @throws 遇到无效路径或重复变量名时抛出异常
+ */
+export const tokenTreeToVariables = (tree: TokenTree): CSSVariables => {
 	const variables: CSSVariables = {};
 
 	const visit = (tree: TokenTree, prefix: string) => {
@@ -66,7 +76,7 @@ export const themeToVariables = (theme: ThemeTokens): CSSVariables => {
 		}
 	};
 
-	visit({ base: theme.base, semantic: theme.semantic, components: theme.components }, '');
+	visit(tree, '');
 	return variables;
 };
 
