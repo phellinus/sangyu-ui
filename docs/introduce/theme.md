@@ -4,7 +4,7 @@ Sangyu Design UI 使用 CSS Variables 管理主题颜色。你可以在不重新
 
 V2 主题配置按基础 Token、语义 Token、组件 Token 三层组织。`lightTheme` 与 `darkTheme` 是官方预设；`mergeTheme` 合并局部覆盖，`themeToVariables` 或 `themeToCSS` 将合并后的配置转换为现有 `--sy-*` 变量。`ThemeProvider` 会将变量应用到局部 DOM 作用域，并支持嵌套覆盖和亮暗主题切换。
 
-发布的 `style.css` 从 TypeScript 预设生成完整的亮暗主题。引入样式即可使用默认 Token。`ThemeProvider` 在自己的节点上写入局部覆盖和受影响的引用，同模式嵌套沿用父级覆盖，切换模式时从目标预设重新开始。`useTheme()` 继续提供当前作用域合并后的主题和完整变量表。
+全量入口 `style.css` 包含完整的亮暗主题。按需引入时，`base.css` 提供基础和语义 Token，组件 CSS 提供该组件的 Token，组件样式入口会一并加载它们。`ThemeProvider` 在自己的节点上写入局部覆盖和受影响的引用，同模式嵌套沿用父级覆盖，切换模式时从目标预设重新开始。`useTheme()` 继续提供当前作用域合并后的主题和完整变量表。
 
 ```ts
 import { lightTheme, mergeTheme, themeToCSS } from 'sangyu-ui';

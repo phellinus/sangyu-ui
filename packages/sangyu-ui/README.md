@@ -6,7 +6,7 @@
 
 当前 V2 开发分支仅提供 ESM 产物，不再提供独立的 CommonJS 构建。请使用 ESM `import`；依赖传统 CommonJS 入口的项目需要先评估并迁移消费方式。
 
-JavaScript 和 CSS 分开提供，使用组件时仍需显式导入 `sangyu-ui/style.css`。此格式调整不代表其他 V2 能力已经实现。
+JavaScript 和 CSS 分开提供，可选择全量样式或按需加载组件样式。
 
 ## 安装
 
@@ -45,13 +45,15 @@ createApp(App).use(SangyuUI).mount('#app');
 
 ## 按需使用组件
 
-可以从主包入口导入单个组件。当前版本仍然使用完整 CSS 文件：
+从各组件入口导入组件，再导入对应的样式入口。
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { SyButton, SyDrawer } from 'sangyu-ui';
-import 'sangyu-ui/style.css';
+import { SyButton } from 'sangyu-ui/button';
+import { SyDrawer } from 'sangyu-ui/drawer';
+import 'sangyu-ui/button/style';
+import 'sangyu-ui/drawer/style';
 
 const visible = ref(false);
 </script>
@@ -61,6 +63,25 @@ const visible = ref(false);
 	<SyDrawer v-model:visible="visible" title="抽屉标题">抽屉内容</SyDrawer>
 </template>
 ```
+
+样式入口会加载共享的 `base.css`、组件自己的 CSS 和内部依赖的样式。也可以直接导入 `sangyu-ui/base.css` 和 `sangyu-ui/button.css` 等独立文件，由应用管理依赖组件的样式。已有的 `sangyu-ui/style.css` 仍可用于全量加载。
+
+### 自动导入组件和样式
+
+项目安装 `unplugin-vue-components` 后，在 Vite 配置中注册 Resolver。
+
+```ts
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import Components from 'unplugin-vue-components/vite';
+import { SangyuUIResolver } from 'sangyu-ui/resolver';
+
+export default defineConfig({
+	plugins: [vue(), Components({ resolvers: [SangyuUIResolver()] })],
+});
+```
+
+模板中的 `<SyButton>`、`<SyModal>` 等会自动导入组件和按需样式。通过 JavaScript 调用 `useMessageBox()` 等服务时，显式导入对应的样式入口，例如 `sangyu-ui/message-box/style`。
 
 ## TypeScript
 

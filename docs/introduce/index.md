@@ -95,13 +95,15 @@ app.mount('#app');
 
 ### 按需引入
 
-可以从主包中导入需要使用的组件：
+从各组件入口导入组件，再导入对应的样式入口。
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { SyButton, SyDrawer } from 'sangyu-ui';
-import 'sangyu-ui/style.css';
+import { SyButton } from 'sangyu-ui/button';
+import { SyDrawer } from 'sangyu-ui/drawer';
+import 'sangyu-ui/button/style';
+import 'sangyu-ui/drawer/style';
 
 const visible = ref(false);
 </script>
@@ -113,7 +115,24 @@ const visible = ref(false);
 </template>
 ```
 
-使用具名导入时，构建工具可以裁剪未使用的组件 JavaScript。样式需要显式引入完整的 `sangyu-ui/style.css`。
+样式入口会加载共享的 `base.css`、组件自己的 CSS 和内部依赖的样式。也可以直接导入 `sangyu-ui/base.css` 和 `sangyu-ui/button.css` 等独立文件，由应用管理依赖组件的样式。已有的 `sangyu-ui/style.css` 仍可用于全量加载。
+
+### 自动导入组件和样式
+
+项目安装 `unplugin-vue-components` 后，在 Vite 配置中注册 Resolver。
+
+```ts
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import Components from 'unplugin-vue-components/vite';
+import { SangyuUIResolver } from 'sangyu-ui/resolver';
+
+export default defineConfig({
+	plugins: [vue(), Components({ resolvers: [SangyuUIResolver()] })],
+});
+```
+
+模板中的 `<SyButton>`、`<SyModal>` 等会自动导入组件和按需样式。通过 JavaScript 调用 `useMessageBox()` 等服务时，显式导入对应的样式入口，例如 `sangyu-ui/message-box/style`。
 
 ## 使用图标
 
