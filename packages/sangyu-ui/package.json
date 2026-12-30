@@ -33,6 +33,24 @@
 			"default": "./dist/index.js"
 		},
 		"./style.css": "./dist/style.css",
+		"./resolver": {
+			"types": "./dist/resolver.d.ts",
+			"import": "./dist/resolver.js",
+			"default": "./dist/resolver.js"
+		},
+		"./*.css": {
+			"types": "./dist/style.d.ts",
+			"default": "./dist/*.css"
+		},
+		"./*/style": {
+			"types": "./dist/style.d.ts",
+			"default": "./dist/*/style/index.js"
+		},
+		"./*": {
+			"types": "./dist/entries/*.d.ts",
+			"import": "./dist/entries/*.js",
+			"default": "./dist/entries/*.js"
+		},
 		"./package.json": "./package.json"
 	},
 	"files": [
@@ -42,7 +60,8 @@
 	],
 	"sideEffects": [
 		"**/*.css",
-		"**/*.less"
+		"**/*.less",
+		"**/style/*.js"
 	],
 	"scripts": {
 		"build": "vite build",
