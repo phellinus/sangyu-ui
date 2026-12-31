@@ -30,12 +30,15 @@ export type SemanticTokens = Omit<SemanticDefinition, 'control'> & {
 type Components = TokenValues<ThemeDefinition['components'], ComponentValue>;
 export type SelectTokens = WithOptionalKeys<Components['select'], 'triggerHeightLarge'>;
 
+/**
+ * 定义基础、语义和组件三层主题配置
+ */
 export interface ThemeTokens {
 	base: BaseTokens;
 	semantic: SemanticTokens;
 	components: WithOptionalKeys<
 		Omit<Components, 'select'>,
-		'ellipseText' | 'modal' | 'messageBox' | 'popconfirm' | 'popover'
+		'ellipseText' | 'modal' | 'messageBox' | 'popconfirm' | 'popover' | 'textarea'
 	> & { select: SelectTokens };
 }
 

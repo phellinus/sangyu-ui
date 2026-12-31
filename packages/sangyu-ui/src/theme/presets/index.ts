@@ -36,6 +36,7 @@ import { tagTokens } from './components/tag';
 import { tooltipTokens } from './components/tooltip';
 import { verifyTokens } from './components/verify';
 import { skeletonTokens } from './components/skeleton';
+import { textareaTokens } from './components/textarea';
 
 const lightDefinition = {
 	base: lightBase,
@@ -78,6 +79,7 @@ const lightDefinition = {
 		carousel: carouselTokens,
 		verify: verifyTokens,
 		skeleton: skeletonTokens,
+		textarea: textareaTokens,
 	},
 };
 
