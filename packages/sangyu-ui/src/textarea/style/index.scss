@@ -1,0 +1,56 @@
+.sy-textarea {
+    display: grid;
+    gap: var(--sy-textarea-gap);
+    width: var(--sy-textarea-field-width);
+    min-width: 0;
+    max-width: 100%;
+
+    &__control {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        padding-block: var(--sy-textarea-padding-block);
+        padding-inline: var(--sy-textarea-padding-inline);
+        overflow: auto;
+        background-color: var(--sy-textarea-bg);
+        border: var(--sy-textarea-border-width) solid var(--sy-textarea-border-color);
+        border-radius: var(--sy-textarea-radius);
+        color: var(--sy-textarea-color);
+        font: inherit;
+        font-size: var(--sy-textarea-font-size);
+        line-height: var(--sy-textarea-line-height);
+
+        &::placeholder {
+            color: var(--sy-textarea-placeholder-color);
+        }
+
+        &[aria-invalid='true'] {
+            border-color: var(--sy-textarea-error-border-color);
+        }
+
+        &:focus-visible {
+            border-color: var(--sy-textarea-focus-border-color);
+            outline: none;
+        }
+
+        &:disabled {
+            background-color: var(--sy-textarea-disabled-bg);
+            color: var(--sy-textarea-disabled-color);
+            cursor: not-allowed;
+        }
+    }
+
+    &__count {
+        color: var(--sy-textarea-count-color);
+        font-size: var(--sy-textarea-count-font-size);
+        text-align: end;
+    }
+}
+
+@media (forced-colors: active) {
+    .sy-textarea__control:focus-visible {
+        border-color: Highlight;
+        border-style: dashed;
+    }
+}
