@@ -44,15 +44,15 @@ export const RESULT_EXCEPTION_STATUSES: ResultExceptionStatus[] = ['403', '404',
 
 /** 不同布局下的默认图标尺寸 */
 export const RESULT_ICON_SIZE_MAP: Record<ResultLayout, number> = {
-    default: 26,
-    compact: 18,
-}
+	default: 26,
+	compact: 18,
+};
 
 /** 不同布局下的自定义图标尺寸 */
 export const RESULT_CUSTOM_ICON_SIZE_MAP: Record<ResultLayout, number> = {
-    default: 28,
-    compact: 20,
-}
+	default: 28,
+	compact: 20,
+};
 
 /** 不同布局下的状态背景透明度 */
 export const RESULT_SURFACE_ALPHA_MAP: Record<ResultLayout, number> = {
