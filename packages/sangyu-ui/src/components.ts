@@ -64,3 +64,5 @@ export type * from './popover';
 export { default as SyModal } from './modal';
 export type * from './modal';
 export * from './message-box';
+export { default as SyTextarea } from './textarea';
+export type * from './textarea';
