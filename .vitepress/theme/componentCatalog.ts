@@ -63,6 +63,12 @@ export const componentCatalog: ComponentGroup[] = [
 				description: '接收文本与密码，提供清空、图标和多种输入样式。',
 			},
 			{
+				name: 'SyTextarea',
+				label: '多行文本框',
+				link: '/components/textarea/',
+				description: '输入多行备注或反馈，支持字符计数和拖拽调整。',
+			},
+			{
 				name: 'SySelect',
 				label: '选择器',
 				link: '/components/select/',
