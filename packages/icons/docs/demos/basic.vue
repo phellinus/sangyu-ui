@@ -2,195 +2,146 @@
 ---
 title: 图标库
 ---
-图标的基本用法（点击卡片复制 name）
+选择图标样式，点击卡片复制名称
 </docs>
 
+<script setup lang="ts">
+import { SyIcon } from '@sangyu-ui/icons';
+import { computed, onBeforeUnmount, reactive, shallowRef, useId } from 'vue';
+import { builtInIcons } from '../../src/built-in-icons';
+
+const ICON_STYLE_OPTIONS = [
+	{ value: 'outline', label: '线形' },
+	{ value: 'filled', label: '面性' },
+] as const;
+const FILLED_SUFFIX = '-filled';
+const TOAST_DURATION_MS = 1200;
+
+type IconStyle = (typeof ICON_STYLE_OPTIONS)[number]['value'];
+
+const activeStyle = shallowRef<IconStyle>('outline');
+const styleGroupName = useId();
+// 直接读取内置图标的注册名，避免展示别名或手动维护另一份清单
+const iconNames = Object.keys(builtInIcons).sort();
+const visibleIconNames = computed((): string[] => {
+	const showFilled = activeStyle.value === 'filled';
+	return iconNames.filter((name): boolean => name.endsWith(FILLED_SUFFIX) === showFilled);
+});
+
+const toast = reactive({ show: false, text: '' });
+let toastTimer: number | undefined;
+
+onBeforeUnmount((): void => {
+	window.clearTimeout(toastTimer);
+});
+
+async function copyName(name: string): Promise<void> {
+	// Clipboard API 需要安全上下文
+	try {
+		await navigator.clipboard.writeText(name);
+	} catch {
+		const input = document.createElement('textarea');
+		input.value = name;
+		input.readOnly = true;
+		input.style.position = 'fixed';
+		input.style.opacity = '0';
+		document.body.appendChild(input);
+		input.select();
+		try {
+			document.execCommand('copy');
+		} finally {
+			input.remove();
+		}
+	}
+
+	toast.text = name;
+	toast.show = true;
+	window.clearTimeout(toastTimer);
+	toastTimer = window.setTimeout((): void => {
+		toast.show = false;
+	}, TOAST_DURATION_MS);
+}
+</script>
+
 <template>
-	<div class="icon-page">
+	<div>
+		<div class="icon-style-switch" role="group" aria-label="图标样式">
+			<label v-for="option in ICON_STYLE_OPTIONS" :key="option.value" class="icon-style-option">
+				<input
+					v-model="activeStyle"
+					class="icon-style-input"
+					type="radio"
+					:name="styleGroupName"
+					:value="option.value"
+				/>
+				<span class="icon-style-label">{{ option.label }}</span>
+			</label>
+		</div>
+
 		<div class="icon-grid">
 			<button
-				v-for="name in iconNames"
+				v-for="name in visibleIconNames"
 				:key="name"
 				class="icon-card"
 				type="button"
 				:title="`点击复制：${name}`"
 				@click="copyName(name)"
 			>
-				<div class="icon-preview">
-					<sy-icon :name="name" />
+				<div class="icon-preview" aria-hidden="true">
+					<SyIcon :name="name" />
 				</div>
-				<div class="icon-name">
-					{{ name }}
-				</div>
+				<div class="icon-name">{{ name }}</div>
 			</button>
 		</div>
-		<div v-if="toast.show" class="toast" role="status" aria-live="polite">已复制：{{ toast.text }}</div>
+		<div v-if="toast.show" class="toast" role="status">已复制：{{ toast.text }}</div>
 	</div>
 </template>
 
-<script setup lang="ts">
-import { reactive } from 'vue';
-import { SyIcon } from '@sangyu-ui/icons';
-
-const iconNames = [
-	'aim',
-	'all-application',
-	'archive',
-	'arrow-down',
-	'arrow-left-down',
-	'arrow-left-up',
-	'arrow-left',
-	'arrow-right-down',
-	'arrow-right-up',
-	'arrow-right',
-	'arrow-up',
-	'bell',
-	'bill',
-	'book-mark',
-	'bookmark-one',
-	'calendar',
-	'camera',
-	'chart-bar',
-	'chart-line',
-	'chart-pie',
-	'check-one',
-	'check-small',
-	'check',
-	'clipboard',
-	'clock',
-	'close-one',
-	'close-small',
-	'close',
-	'config',
-	'copy',
-	'database',
-	'delete-two',
-	'dislike-two',
-	'dislike',
-	'download',
-	'edit',
-	'equalizer',
-	'female',
-	'file',
-	'filter',
-	'folder',
-	'globe',
-	'hamburger-button',
-	'headphones',
-	'home',
-	'hourglass-full',
-	'hourglass-null',
-	'inbox',
-	'layout-grid',
-	'lightning',
-	'like',
-	'link',
-	'list',
-	'loading-four',
-	'loading',
-	'lock',
-	'mail',
-	'male',
-	'map-pin',
-	'maximize',
-	'message-circle',
-	'microphone',
-	'minimize',
-	'minus',
-	'monitor',
-	'moon',
-	'more-app',
-	'more-one',
-	'more-two',
-	'more',
-	'music-note',
-	'panel-left',
-	'paperclip',
-	'pause',
-	'pic',
-	'play',
-	'plus',
-	'power',
-	'preview-close-one',
-	'preview-close',
-	'preview-open',
-	'printer',
-	'radar',
-	'redo',
-	'refresh',
-	'rss',
-	'save-one',
-	'save',
-	'search',
-	'send',
-	'setting-config',
-	'setting-one',
-	'setting-three',
-	'setting-two',
-	'setting',
-	'share-three',
-	'share',
-	'skip-back',
-	'skip-forward',
-	'sleep',
-	'sort',
-	'stop',
-	'sun',
-	'system',
-	'table-grid',
-	'tag-one',
-	'tag',
-	'tips',
-	'tool',
-	'translate',
-	'undo',
-	'unlike',
-	'upload',
-	'user',
-	'users',
-	'volume-high',
-	'volume-off',
-	'waterfalls-h',
-	'waterfalls-v',
-	'zoom-in',
-	'zoom-out',
-];
-
-const toast = reactive({ show: false, text: '' });
-let toastTimer: number | undefined;
-
-async function copyName(name: string) {
-	// 优先用 Clipboard API（需要 https 或 localhost）
-	try {
-		await navigator.clipboard.writeText(name);
-	} catch {
-		// 兜底：老浏览器/非安全环境
-		const ta = document.createElement('textarea');
-		ta.value = name;
-		ta.setAttribute('readonly', 'true');
-		ta.style.position = 'fixed';
-		ta.style.opacity = '0';
-		document.body.appendChild(ta);
-		ta.select();
-		document.execCommand('copy');
-		document.body.removeChild(ta);
-	}
-
-	toast.text = name;
-	toast.show = true;
-	window.clearTimeout(toastTimer);
-	toastTimer = window.setTimeout(() => (toast.show = false), 1200);
-}
-</script>
-
 <style lang="less" scoped>
-.icon-page {
+.icon-style-switch {
+	display: inline-flex;
+	gap: 4px;
+	margin-bottom: 16px;
+	padding: 4px;
+	border: 1px solid var(--vp-c-divider);
+	border-radius: 10px;
+	background: var(--vp-c-bg-soft);
+}
+
+.icon-style-option {
 	position: relative;
+	cursor: pointer;
+}
+
+.icon-style-input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+
+.icon-style-label {
+	display: block;
+	padding: 4px 14px;
+	border-radius: 6px;
+	color: var(--vp-c-text-2);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.icon-style-input:checked + .icon-style-label {
+	background: var(--vp-c-brand-soft);
+	color: var(--vp-c-brand-1);
+}
+
+.icon-style-input:focus-visible + .icon-style-label {
+	outline: 2px solid var(--vp-c-brand-1);
+	outline-offset: 2px;
 }
 
 .icon-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(132px, 100%), 1fr));
 	gap: 12px;
 }
 
@@ -202,8 +153,9 @@ async function copyName(name: string) {
 
 	padding: 14px 10px;
 	border-radius: 14px;
-	border: 1px solid rgba(0, 0, 0, 0.08);
-	background: #fff;
+	border: 1px solid var(--vp-c-divider);
+	background: var(--vp-c-bg);
+	color: var(--vp-c-text-1);
 	cursor: pointer;
 
 	transition:
@@ -214,7 +166,7 @@ async function copyName(name: string) {
 
 	&:hover {
 		transform: translateY(-1px);
-		border-color: rgba(0, 0, 0, 0.14);
+		border-color: var(--vp-c-brand-1);
 		box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 	}
 
@@ -224,7 +176,7 @@ async function copyName(name: string) {
 	}
 
 	&:focus-visible {
-		outline: 2px solid rgba(59, 130, 246, 0.7);
+		outline: 2px solid var(--vp-c-brand-1);
 		outline-offset: 2px;
 	}
 }
@@ -235,9 +187,7 @@ async function copyName(name: string) {
 	width: 56px;
 	height: 56px;
 	border-radius: 12px;
-	background: rgba(0, 0, 0, 0.03);
-
-	/* 让图标大小跟随容器字体大小 */
+	background: var(--vp-c-bg-soft);
 	font-size: 26px;
 }
 
@@ -245,13 +195,14 @@ async function copyName(name: string) {
 	margin-top: 10px;
 	font-size: 12px;
 	line-height: 1.2;
-	opacity: 0.78;
-	word-break: break-all;
+	color: var(--vp-c-text-2);
+	overflow-wrap: anywhere;
 	text-align: center;
 }
 
 .toast {
 	position: fixed;
+	z-index: 30;
 	left: 50%;
 	bottom: 22px;
 	transform: translateX(-50%);

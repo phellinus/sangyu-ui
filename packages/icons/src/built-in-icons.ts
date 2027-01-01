@@ -1,3 +1,4 @@
+import { FILLED_ICONS } from './filled-icons';
 import SyAimIcon from './aim.vue';
 import SyAllApplication from './all-application.vue';
 import SyArchive from './archive.vue';
@@ -120,6 +121,7 @@ import SyWaterfallsV from './waterfalls-v.vue';
 import SyZoomIn from './zoom-in.vue';
 import SyZoomOut from './zoom-out.vue';
 
+/** 保存图标注册名与组件的对应关系 */
 export const builtInIcons = {
 	aim: SyAimIcon,
 	'all-application': SyAllApplication,
@@ -242,6 +244,7 @@ export const builtInIcons = {
 	'waterfalls-v': SyWaterfallsV,
 	'zoom-in': SyZoomIn,
 	'zoom-out': SyZoomOut,
+	...FILLED_ICONS,
 };
 
 export {

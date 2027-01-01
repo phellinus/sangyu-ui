@@ -3,7 +3,7 @@
 > Sangyu Design UI 的矢量图标集合，开箱即用、可主题化、支持动态注册。
 
 - **即插即用**：所有 SVG 已转换成 Vue 组件并注册到 `SyIcon` 构造器。
-- **主题友好**：图标默认继承 `currentColor` 与 `stroke-width`，可被任意 CSS 控制。
+- **主题友好**：面性图标自带默认配色，可以通过 `SyIcon` 的 `color` 参数或图标元素的 CSS `color` 自定义。
 - **可扩展**：`registerIcon`/`registerIcons` 允许你在运行时追加或覆盖图标。
 
 ## 快速开始
@@ -19,6 +19,8 @@ import { SyIcon } from '@sangyu-ui/icons';
 
 <template>
 	<SyIcon name="search" size="20" color="#165DFF" />
+	<SyIcon name="home-filled" size="20" />
+	<SyIcon name="like-filled" size="20" color="#E54875" />
 	<SyIcon name="loading" :stroke-width="5" spin />
 </template>
 ```
@@ -35,6 +37,8 @@ registerIcon('brand-logo', MyLogo, { aliases: ['logo', 'brand'] });
 也可以通过 `<SyIcon :component="MyLogo" />` 直接渲染单个 SVG。
 
 ## 图标一览
+
+面性图标的名称以 `-filled` 结尾。例如，`home-filled` 对应的 Vue 组件是 `SyHomeFilled`，也可以从 `@sangyu-ui/icons` 直接导入。
 
 <demo src="./demos/basic.vue"></demo>
 
