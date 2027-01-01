@@ -22,7 +22,14 @@ title: SyIcon 参数示例
 			</header>
 
 			<div class="live-preview">
-				<SyIcon v-bind="controls" class="live-icon" :style="{ color: controls.color }" />
+				<SyIcon
+					:name="controls.name"
+					:size="previewSize"
+					:color="previewColor"
+					:stroke-width="previewStrokeWidth"
+					:spin="controls.spin"
+					class="live-icon"
+				/>
 				<div class="preview-meta">
 					<div>
 						<strong>name:</strong>
@@ -30,11 +37,11 @@ title: SyIcon 参数示例
 					</div>
 					<div>
 						<strong>size:</strong>
-						{{ controls.size }}px
+						{{ previewSize }}px
 					</div>
 					<div>
 						<strong>stroke:</strong>
-						{{ controls.strokeWidth || '默认' }}
+						{{ previewStrokeWidth ?? '默认' }}
 					</div>
 					<div>
 						<strong>spin:</strong>
@@ -43,32 +50,54 @@ title: SyIcon 参数示例
 				</div>
 			</div>
 
-			<form class="control-panel" @submit.prevent>
-				<label>
-					名称
-					<select v-model="controls.name">
-						<option v-for="option in nameOptions" :key="option" :value="option">
-							{{ option }}
-						</option>
-					</select>
-				</label>
-				<label>
-					尺寸 {{ controls.size }}px
-					<input v-model.number="controls.size" type="range" min="16" max="120" />
-				</label>
-				<label>
-					颜色
-					<input v-model="controls.color" type="color" />
-				</label>
-				<label>
-					描边宽度
-					<input v-model.number="controls.strokeWidth" type="number" min="1" max="8" />
-				</label>
-				<label class="checkbox">
-					<input v-model="controls.spin" type="checkbox" />
-					启用旋转
-				</label>
-			</form>
+			<SyForm :model="controls" layout="vertical" class="control-panel">
+				<SyFormItem name="name" label="名称">
+					<SySelect
+						v-model="controls.name"
+						:options="NAME_OPTIONS"
+						:virtual="false"
+						placeholder="选择图标"
+						aria-label="图标名称"
+						width="100%"
+					/>
+				</SyFormItem>
+				<SyFormItem name="size" label="尺寸（px）">
+					<SyInput
+						v-model="controls.size"
+						native-type="number"
+						:input-attrs="SIZE_INPUT_ATTRS"
+						width="100%"
+						@blur="controls.size = String(previewSize)"
+					/>
+				</SyFormItem>
+				<SyFormItem name="color" label="颜色">
+					<SyInput
+						v-model="controls.color"
+						:input-attrs="{ 'aria-label': '颜色' }"
+						placeholder="输入 CSS 颜色"
+						width="100%"
+					>
+						<template #prefix>
+							<span class="color-swatch" :style="{ backgroundColor: previewColor }" aria-hidden="true" />
+						</template>
+					</SyInput>
+				</SyFormItem>
+				<SyFormItem name="strokeWidth" label="描边宽度">
+					<SyInput
+						v-model="controls.strokeWidth"
+						native-type="number"
+						:input-attrs="STROKE_INPUT_ATTRS"
+						placeholder="默认"
+						width="100%"
+						@blur="controls.strokeWidth = String(previewStrokeWidth ?? '')"
+					/>
+				</SyFormItem>
+				<SyFormItem name="spin" :show-label="false" class="spin-field">
+					<SySwitch :model-value="controls.spin" @update:model-value="controls.spin = $event === true">
+						启用旋转
+					</SySwitch>
+				</SyFormItem>
+			</SyForm>
 		</section>
 
 		<section class="demo-card">
@@ -98,18 +127,41 @@ title: SyIcon 参数示例
 </template>
 
 <script setup lang="ts">
-import { reactive } from 'vue';
+import { computed, reactive } from 'vue';
 import { SyIcon, SyLike } from '@sangyu-ui/icons';
+import { SyForm, SyFormItem, SyInput, SySelect, SySwitch, type SelectOption } from 'sangyu-ui';
 
-const nameOptions = ['aim', 'loading', 'loading-four', 'search', 'share', 'like', 'close', 'tag'];
+const NAME_OPTIONS = ['aim', 'loading', 'loading-four', 'search', 'share', 'like', 'close', 'tag'].map(
+	(name): SelectOption => ({ label: name, value: name }),
+);
+
+const DEFAULT_SIZE = 44;
+const SIZE_INPUT_ATTRS = { min: 16, max: 120, 'aria-label': '图标尺寸' };
+const STROKE_INPUT_ATTRS = { min: 1, max: 8, 'aria-label': '描边宽度' };
 
 const controls = reactive({
 	name: 'loading',
-	size: 44,
+	size: String(DEFAULT_SIZE),
 	color: '#000000',
-	strokeWidth: 4,
+	strokeWidth: '4',
 	spin: true,
 });
+
+// 数字输入框保留正在编辑的文本，预览只使用合法的数值
+function readPreviewNumber(value: string, limits: { min: number; max: number }): number | undefined {
+	const parsed = value.trim() === '' ? NaN : Number(value);
+	if (!Number.isFinite(parsed)) {
+		return undefined;
+	}
+
+	return Math.min(limits.max, Math.max(limits.min, parsed));
+}
+
+const previewSize = computed((): number => readPreviewNumber(controls.size, SIZE_INPUT_ATTRS) ?? DEFAULT_SIZE);
+const previewColor = computed((): string | undefined => controls.color.trim() || undefined);
+const previewStrokeWidth = computed((): number | undefined =>
+	readPreviewNumber(controls.strokeWidth, STROKE_INPUT_ATTRS),
+);
 </script>
 
 <style lang="less" scoped>
@@ -165,39 +217,25 @@ const controls = reactive({
 
 .control-panel {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
 	gap: 12px 16px;
 
-	label {
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-		font-size: 13px;
-
-		input,
-		select {
-			height: 34px;
-			border-radius: 8px;
-			border: 1px solid rgba(0, 0, 0, 0.1);
-			padding: 0 10px;
-			font-size: 14px;
-		}
-
-		input[type='range'] {
-			padding: 0;
-			height: auto;
-		}
-
-		input[type='color'] {
-			padding: 0 4px;
-		}
+	:deep(.sy-form-item) {
+		min-width: 0;
+		margin-bottom: 0;
 	}
+}
 
-	.checkbox {
-		flex-direction: row;
-		align-items: center;
-		gap: 8px;
-	}
+.spin-field {
+	align-self: end;
+}
+
+.color-swatch {
+	display: block;
+	width: 14px;
+	height: 14px;
+	border: 1px solid var(--sy-color-border);
+	border-radius: 4px;
 }
 
 .example-row {

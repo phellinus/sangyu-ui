@@ -38,9 +38,32 @@ registerIcon('brand-logo', MyLogo, { aliases: ['logo', 'brand'] });
 
 ## 图标一览
 
-面性图标的名称以 `-filled` 结尾。例如，`home-filled` 对应的 Vue 组件是 `SyHomeFilled`，也可以从 `@sangyu-ui/icons` 直接导入。
+面性图标的名称以 `-filled` 结尾。例如，`map-pin-filled` 对应的 Vue 组件是 `SyMapPinFilled`，也可以从 `@sangyu-ui/icons` 直接导入。
 
 <demo src="./demos/basic.vue"></demo>
+
+### 多色面性图标
+
+多色图标自带三层配色。通过 `color` 参数设置主色，通过 CSS 变量 `--sy-icon-accent-color` 和 `--sy-icon-detail-color` 分别调整辅色和细节色。每个颜色都可以单独覆盖。
+
+```vue
+<script setup lang="ts">
+import { SyIcon } from '@sangyu-ui/icons';
+</script>
+
+<template>
+	<SyIcon name="map-pin-filled" :size="32" />
+	<SyIcon
+		name="map-pin-filled"
+		:size="32"
+		color="#5546C6"
+		:style="{
+			'--sy-icon-accent-color': '#A084F5',
+			'--sy-icon-detail-color': '#F4E8FF',
+		}"
+	/>
+</template>
+```
 
 ## 交互 & API
 
