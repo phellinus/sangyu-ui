@@ -66,3 +66,5 @@ export type * from './modal';
 export * from './message-box';
 export { default as SyTextarea } from './textarea';
 export type * from './textarea';
+export { SyCalendar } from './calendar';
+export type * from './calendar';

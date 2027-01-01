@@ -33,6 +33,7 @@ const COMPONENT_EXPORTS: ComponentExports = {
 	tag: ['SyTag'],
 	tooltip: ['SyTooltip'],
 	verify: ['SyVerify'],
+	calendar: ['SyCalendar'],
 };
 
 const DEFAULT_ONLY_COMPONENTS = new Set(['SyAvatar', 'SyDivider', 'SyProgress', 'SyTag', 'SyVerify']);
