@@ -159,6 +159,12 @@ export const componentCatalog: ComponentGroup[] = [
 				link: '/components/result/',
 				description: '呈现操作结果，搭配说明与后续操作引导。',
 			},
+            {
+                name: 'SyCalendar',
+                label: '日历',
+                link: '/components/calendar/',
+                description: '按月浏览和选择日期，展示日程及日期状态',
+            },
 		],
 	},
 	{
