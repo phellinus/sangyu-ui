@@ -1,4 +1,4 @@
-import type { VNodeChild } from 'vue';
+import type { CSSProperties, VNodeChild } from 'vue';
 
 /**
  * 表示公历日期，格式为 YYYY-MM-DD
@@ -84,6 +84,8 @@ export interface CalendarProps {
 	disabledDate?: (date: CalendarDate) => boolean;
 	/** 日期基准，可用于 SSR 和固定日期演示 */
 	today?: CalendarDate;
+	/** 应用于日历根节点的自定义样式 */
+	customStyle?: string | CSSProperties;
 }
 
 /**

@@ -38,7 +38,7 @@ export interface ThemeTokens {
 	semantic: SemanticTokens;
 	components: WithOptionalKeys<
 		Omit<Components, 'select'>,
-		'ellipseText' | 'modal' | 'messageBox' | 'popconfirm' | 'popover' | 'textarea'
+		'ellipseText' | 'modal' | 'messageBox' | 'popconfirm' | 'popover' | 'textarea' | 'calendar'
 	> & { select: SelectTokens };
 }
 

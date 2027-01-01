@@ -37,6 +37,7 @@ import { tooltipTokens } from './components/tooltip';
 import { verifyTokens } from './components/verify';
 import { skeletonTokens } from './components/skeleton';
 import { textareaTokens } from './components/textarea';
+import { calendarTokens, darkCalendarOverride } from './components/calendar';
 
 const lightDefinition = {
 	base: lightBase,
@@ -80,6 +81,7 @@ const lightDefinition = {
 		verify: verifyTokens,
 		skeleton: skeletonTokens,
 		textarea: textareaTokens,
+		calendar: calendarTokens,
 	},
 };
 
@@ -89,7 +91,7 @@ export const lightTheme: ThemeTokens = lightDefinition;
 const darkOverride = {
 	base: darkBaseOverride,
 	semantic: darkSemanticOverride,
-	components: { switch: darkSwitchOverride },
+	components: { switch: darkSwitchOverride, calendar: darkCalendarOverride },
 } satisfies ThemeOverride;
 
 export const darkTheme = mergeTheme(lightTheme, darkOverride);
