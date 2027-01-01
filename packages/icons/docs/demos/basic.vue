@@ -11,10 +11,10 @@ import { computed, onBeforeUnmount, reactive, shallowRef, useId } from 'vue';
 import { builtInIcons } from '../../src/built-in-icons';
 
 const ICON_STYLE_OPTIONS = [
-	{ value: 'outline', label: '线形' },
-	{ value: 'filled', label: '面性' },
+	{ value: 'outline', label: '线形', suffix: '' },
+	{ value: 'filled', label: '面性', suffix: '-filled' },
+	{ value: 'duotone', label: '双线性', suffix: '-duotone' },
 ] as const;
-const FILLED_SUFFIX = '-filled';
 const TOAST_DURATION_MS = 1200;
 
 type IconStyle = (typeof ICON_STYLE_OPTIONS)[number]['value'];
@@ -24,8 +24,12 @@ const styleGroupName = useId();
 // 直接读取内置图标的注册名，避免展示别名或手动维护另一份清单
 const iconNames = Object.keys(builtInIcons).sort();
 const visibleIconNames = computed((): string[] => {
-	const showFilled = activeStyle.value === 'filled';
-	return iconNames.filter((name): boolean => name.endsWith(FILLED_SUFFIX) === showFilled);
+	return iconNames.filter((name): boolean => {
+		const style =
+			ICON_STYLE_OPTIONS.find(({ suffix }): boolean => suffix !== '' && name.endsWith(suffix))?.value ??
+			'outline';
+		return style === activeStyle.value;
+	});
 });
 
 const toast = reactive({ show: false, text: '' });

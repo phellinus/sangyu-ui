@@ -162,4 +162,26 @@ export {
 	SyTagFilled,
 	SyUserFilled,
 } from './filled-icons';
+export {
+	SyBellDuotone,
+	SyCalendarDuotone,
+	SyCameraDuotone,
+	SyChartBarDuotone,
+	SyClipboardDuotone,
+	SyDownloadDuotone,
+	SyFileDuotone,
+	SyFolderDuotone,
+	SyGlobeDuotone,
+	SyHeadphonesDuotone,
+	SyHomeDuotone,
+	SyLikeDuotone,
+	SyLockDuotone,
+	SyMailDuotone,
+	SyMapPinDuotone,
+	SyMessageCircleDuotone,
+	SySearchDuotone,
+	SySettingDuotone,
+	SyUserDuotone,
+	SyUsersDuotone,
+} from './duotone-icons';
 export { getIconComponent, listRegisteredIcons, registerIcon, registerIcons } from './registry';

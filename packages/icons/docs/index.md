@@ -3,7 +3,7 @@
 > Sangyu Design UI 的矢量图标集合，开箱即用、可主题化、支持动态注册。
 
 - **即插即用**：所有 SVG 已转换成 Vue 组件并注册到 `SyIcon` 构造器。
-- **主题友好**：面性图标自带默认配色，可以通过 `SyIcon` 的 `color` 参数或图标元素的 CSS `color` 自定义。
+- **主题友好**：面性和双线性图标自带默认配色，可以通过 `SyIcon` 的 `color` 参数或图标元素的 CSS `color` 调整主色。
 - **可扩展**：`registerIcon`/`registerIcons` 允许你在运行时追加或覆盖图标。
 
 ## 快速开始
@@ -20,6 +20,7 @@ import { SyIcon } from '@sangyu-ui/icons';
 <template>
 	<SyIcon name="search" size="20" color="#165DFF" />
 	<SyIcon name="home-filled" size="20" />
+	<SyIcon name="home-duotone" size="20" />
 	<SyIcon name="like-filled" size="20" color="#E54875" />
 	<SyIcon name="loading" :stroke-width="5" spin />
 </template>
@@ -38,9 +39,30 @@ registerIcon('brand-logo', MyLogo, { aliases: ['logo', 'brand'] });
 
 ## 图标一览
 
-面性图标的名称以 `-filled` 结尾。例如，`map-pin-filled` 对应的 Vue 组件是 `SyMapPinFilled`，也可以从 `@sangyu-ui/icons` 直接导入。
+面性图标以 `-filled` 结尾，双线性图标以 `-duotone` 结尾。点击图标卡片可复制注册名。
 
 <demo src="./demos/basic.vue"></demo>
+
+### 双线性图标
+
+双线性图标用两种描边颜色区分轮廓和细节。可通过 `color` 调整主色、`--sy-icon-accent-color` 调整辅色，`stroke-width` 同时控制两种描边的宽度。也可以直接导入 Vue 组件，例如 `SyHomeDuotone`。
+
+```vue
+<script setup lang="ts">
+import { SyIcon } from '@sangyu-ui/icons';
+</script>
+
+<template>
+	<SyIcon name="home-duotone" :size="32" />
+	<SyIcon
+		name="home-duotone"
+		:size="32"
+		color="#6352C4"
+		:style="{ '--sy-icon-accent-color': '#C35A7A' }"
+		:stroke-width="3"
+	/>
+</template>
+```
 
 ### 多色面性图标
 

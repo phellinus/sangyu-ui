@@ -1,3 +1,4 @@
+import { DUOTONE_ICONS } from './duotone-icons';
 import { FILLED_ICONS } from './filled-icons';
 import SyAimIcon from './aim.vue';
 import SyAllApplication from './all-application.vue';
@@ -245,6 +246,7 @@ export const builtInIcons = {
 	'zoom-in': SyZoomIn,
 	'zoom-out': SyZoomOut,
 	...FILLED_ICONS,
+	...DUOTONE_ICONS,
 };
 
 export {
