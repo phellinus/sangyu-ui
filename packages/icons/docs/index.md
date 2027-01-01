@@ -39,7 +39,9 @@ registerIcon('brand-logo', MyLogo, { aliases: ['logo', 'brand'] });
 
 ## 图标一览
 
-面性图标以 `-filled` 结尾，双线性图标以 `-duotone` 结尾。点击图标卡片可复制注册名。
+可以按注册名或 Vue 组件名搜索，例如 `home-duotone` 或 `SyHomeDuotone`。选择「全部」可跨样式查找，也可以按样式缩小范围。点击图标卡片可复制注册名。
+
+面性图标以 `-filled` 结尾，双线性图标以 `-duotone` 结尾。
 
 <demo src="./demos/basic.vue"></demo>
 
