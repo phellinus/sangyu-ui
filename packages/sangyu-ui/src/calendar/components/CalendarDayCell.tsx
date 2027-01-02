@@ -13,6 +13,7 @@ interface CalendarDayCellProps {
 	pick: (cell: CalendarCell) => Promise<void>;
 	onMove: (event: KeyboardEvent, cell: CalendarCell) => Promise<void>;
 	rememberFocus: (cell: CalendarCell) => void;
+	preview: (cell: CalendarCell) => void;
 }
 
 function renderEvents(cell: CalendarCell, view: CalendarView): VNode | null {
@@ -41,7 +42,7 @@ function renderEvents(cell: CalendarCell, view: CalendarView): VNode | null {
  */
 const CalendarDayCell = defineComponent({
 	name: 'SyCalendarDayCell',
-	props: ['cell', 'view', 'tabIndex', 'renderContent', 'pick', 'onMove', 'rememberFocus'],
+	props: ['cell', 'view', 'tabIndex', 'renderContent', 'pick', 'onMove', 'rememberFocus', 'preview'],
 	setup(props: CalendarDayCellProps) {
 		return (): VNode => {
 			const { cell } = props;
@@ -52,11 +53,13 @@ const CalendarDayCell = defineComponent({
 					role='gridcell'
 					aria-selected={cell.selected}
 					data-outside={cell.outside ? '' : undefined}
+					data-range={cell.rangePart}
 				>
 					<button
 						type='button'
 						class='sy-calendar-day'
 						data-calendar-date={cell.date}
+						data-calendar-active={props.tabIndex === 0 ? '' : undefined}
 						aria-label={label}
 						aria-current={cell.today ? 'date' : undefined}
 						aria-disabled={cell.disabled ? 'true' : undefined}
@@ -64,6 +67,7 @@ const CalendarDayCell = defineComponent({
 						onClick={(): Promise<void> => props.pick(cell)}
 						onKeydown={(event): Promise<void> => props.onMove(event, cell)}
 						onFocus={(): void => props.rememberFocus(cell)}
+						onMouseenter={(): void => props.preview(cell)}
 					>
 						<span class='sy-calendar-number'>{cell.day}</span>
 						{props.renderContent ? props.renderContent(cell) : renderEvents(cell, props.view)}
