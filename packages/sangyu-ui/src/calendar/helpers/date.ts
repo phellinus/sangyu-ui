@@ -107,15 +107,16 @@ export function weekColumn(date: CalendarDate, weekStartsOn: CalendarWeekday): n
  * 生成可见月份的日期矩阵
  * @param month 有效月份
  * @param weekStartsOn 周首日
+ * @param minimumWeeks 至少显示的周数
  * @returns 按周排列的日期，年份边界使用空格
  */
-export function createWeeks(month: CalendarMonth, weekStartsOn: CalendarWeekday): CalendarWeek[] {
+export function createWeeks(month: CalendarMonth, weekStartsOn: CalendarWeekday, minimumWeeks = 0): CalendarWeek[] {
 	const first = month + '-01';
 	const last = new Date(first);
 	last.setUTCMonth(last.getUTCMonth() + 1, 0);
 
 	const leading = weekColumn(first, weekStartsOn);
-	const count = Math.ceil((leading + last.getUTCDate()) / DAYS_PER_WEEK);
+	const count = Math.max(minimumWeeks, Math.ceil((leading + last.getUTCDate()) / DAYS_PER_WEEK));
 
 	return Array.from({ length: count }, (_, row) =>
 		Array.from({ length: DAYS_PER_WEEK }, (_, column) => offsetDays(first, row * DAYS_PER_WEEK + column - leading)),
