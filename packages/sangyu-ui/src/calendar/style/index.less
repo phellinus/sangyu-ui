@@ -265,3 +265,81 @@
         }
     }
 }
+.sy-calendar-picker {
+    border: 0;
+    border-radius: 0;
+
+    .sy-calendar-panels {
+        display: flex;
+    }
+
+    .sy-calendar-panel {
+        flex: 1 1 0;
+        min-inline-size: 0;
+        padding: 0 13px 4px;
+    }
+
+    .sy-calendar-panel + .sy-calendar-panel {
+        border-inline-start: 1px solid var(--sy-color-divider);
+    }
+
+    .sy-calendar-grid {
+        th {
+            block-size: 24px;
+            padding: 0;
+            background: transparent;
+            text-align: center;
+        }
+
+        td {
+            border: 0;
+            vertical-align: middle;
+        }
+
+        .sy-calendar-cell[aria-selected='true'],
+        [data-outside] {
+            background: transparent;
+        }
+    }
+
+    .sy-calendar-day {
+        display: grid;
+        place-items: center;
+        min-block-size: 36px;
+        padding: 0;
+
+        &:focus-visible {
+            outline-offset: -2px;
+        }
+    }
+
+    .sy-calendar-cell[data-range] .sy-calendar-day {
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 100% 28px;
+    }
+
+    .sy-calendar-cell[data-range='middle'] .sy-calendar-day {
+        background-image: linear-gradient(var(--sy-color-primary-select), var(--sy-color-primary-select));
+    }
+
+    .sy-calendar-cell[data-range='middle'] .sy-calendar-number {
+        border-color: transparent;
+        background: transparent;
+        color: var(--sy-color-text);
+    }
+
+    .sy-calendar-cell[data-range='start'] .sy-calendar-day {
+        background-image: linear-gradient(to right, transparent 50%, var(--sy-color-primary-select) 50%);
+    }
+
+    .sy-calendar-cell[data-range='end'] .sy-calendar-day {
+        background-image: linear-gradient(to right, var(--sy-color-primary-select) 50%, transparent 50%);
+    }
+
+    .sy-calendar-cell[data-range]:not([data-range='middle']) .sy-calendar-number {
+        border-color: var(--sy-calendar-accent);
+        background: var(--sy-calendar-accent);
+        color: var(--sy-calendar-accent-text);
+    }
+}
