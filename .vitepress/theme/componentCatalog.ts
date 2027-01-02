@@ -74,6 +74,12 @@ export const componentCatalog: ComponentGroup[] = [
 				link: '/components/select/',
 				description: '从选项中选择，支持搜索、多选与异步加载。',
 			},
+            {
+                name: 'SyDatePicker',
+                label: '日期选择器',
+                link: '/components/date-picker/',
+                description: '从日历中选择一天或一段连续日期',
+            },
 			{
 				name: 'SyRadio',
 				label: '单选框',
