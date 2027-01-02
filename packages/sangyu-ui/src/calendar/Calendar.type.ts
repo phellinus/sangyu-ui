@@ -11,9 +11,48 @@ export type CalendarDate = string;
 export type CalendarMonth = string;
 
 /**
- * 定义标准月视图和紧凑月视图
+ * 定义标准月视图、紧凑月视图和选择器网格
  */
-export type CalendarView = 'month' | 'compact';
+export type CalendarView = 'month' | 'compact' | 'picker';
+
+/**
+ * 描述正在预览或已提交的日期范围
+ */
+export interface CalendarRangeHighlight {
+	/** 范围起始日期 */
+	readonly start: CalendarDate;
+	/** 结束日期，选择第一天后可省略 */
+	readonly end?: CalendarDate;
+	/** 是否为预览中的结束日 */
+	readonly preview?: boolean;
+}
+
+/**
+ * 描述日期格在范围中的位置
+ */
+export type CalendarRangePart = 'start' | 'middle' | 'end' | 'single';
+
+/**
+ * 提供自定义日历头部所需的导航状态
+ */
+export interface CalendarHeaderScope {
+	/** 当前面板的可见月份 */
+	readonly month: CalendarMonth;
+	/** 格式化后的年月标题 */
+	readonly title: string;
+	/** 从零开始的面板序号 */
+	readonly index: number;
+	/** 当前显示的面板数量 */
+	readonly count: number;
+	/** 是否能向前翻月 */
+	readonly hasPrevious: boolean;
+	/** 是否能向后翻月 */
+	readonly hasNext: boolean;
+	/** 向前移动一个可见月份 */
+	readonly previousMonth: () => void;
+	/** 向后移动一个可见月份 */
+	readonly nextMonth: () => void;
+}
 
 /**
  * 定义周首日，从星期日 0 到星期六 6
@@ -62,6 +101,8 @@ export interface CalendarCell {
 	readonly disabled: boolean;
 	/** 日期关联的全部日程 */
 	readonly events: readonly CalendarEvent[];
+	/** 日期在范围高亮中的位置 */
+	readonly rangePart?: CalendarRangePart;
 }
 
 /** 定义 Calendar 的选择、月份和日程配置 */
@@ -86,6 +127,10 @@ export interface CalendarProps {
 	today?: CalendarDate;
 	/** 应用于日历根节点的自定义样式 */
 	customStyle?: string | CSSProperties;
+	/** 选择器视图中显示的连续月份数量 */
+	monthsToShow?: 1 | 2;
+	/** 交给网格渲染的日期范围 */
+	rangeHighlight?: CalendarRangeHighlight;
 }
 
 /**
@@ -96,6 +141,7 @@ export type CalendarEmits = {
 	'update:month': (month: CalendarMonth) => void;
 	'month-change': (month: CalendarMonth, source: CalendarMonthChangeSource) => void;
 	select: (date: CalendarDate) => void;
+	'date-preview': (date: CalendarDate | null) => void;
 };
 
 /**
@@ -104,4 +150,14 @@ export type CalendarEmits = {
 export type CalendarSlots = {
 	/** 接收日期及完整日程，渲染日期按钮内的展示内容 */
 	'date-cell'?: (cell: CalendarCell) => VNodeChild;
+	/** 自定义每个月份的标题和导航 */
+	header?: (scope: CalendarHeaderScope) => VNodeChild;
 };
+
+/**
+ * 暴露日历的焦点管理方法
+ */
+export interface CalendarExpose {
+	/** 聚焦当前可见月份中的活动日期 */
+	focus: () => Promise<void>;
+}
