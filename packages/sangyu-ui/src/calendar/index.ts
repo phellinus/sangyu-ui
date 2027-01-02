@@ -20,6 +20,10 @@ export type {
 	CalendarSlots,
 	CalendarView,
 	CalendarWeekday,
+	CalendarExpose,
+	CalendarHeaderScope,
+	CalendarRangeHighlight,
+	CalendarRangePart,
 } from './Calendar.type';
 
 export default SyCalendar;
