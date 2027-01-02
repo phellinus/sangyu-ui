@@ -26,6 +26,14 @@
 
 <demo src="./demos/compact-demo.vue"></demo>
 
+## 选择器视图与日期范围
+
+将 `view` 设为 `picker`，每个月固定显示六周。示例初始显示 5 月 28 日至 6 月 2 日，支持切换单月和双月。重新选择时，先点击起始日期，再将鼠标移到候选结束日期或用方向键移动焦点，最后点击日期或按 Enter 确认。
+
+通过 `range-highlight` 传入起点、终点和预览状态。应用通过 `select` 提交范围，通过 `date-preview` 更新预览。`model-value` 仍用于单日期。双月默认在第一个月显示「上一月」和「今天」，在最后一个月显示「下一月」。示例使用 `#header` 自定义导航，并调用 `focus()` 将焦点移入日期网格。
+
+<demo src="./demos/picker-demo.vue"></demo>
+
 ## 禁用日期
 
 `disabled-date` 返回 `true` 的日期会禁止选择。禁用日期仍占据网格位置，也可以通过方向键聚焦和朗读，方便查看完整月份。
@@ -60,7 +68,9 @@
 | `default-value`           | `CalendarDate`                    | `undefined`                          | 非受控模式的初始选中日期                                  |
 | `month` / `v-model:month` | `CalendarMonth`                   | `undefined`                          | 受控可见月份                                              |
 | `default-month`           | `CalendarMonth`                   | 初始选中日期所在月，否则为今天所在月 | 非受控模式的初始可见月份                                  |
-| `view`                    | `'month' \| 'compact'`            | `'month'`                            | 标准或紧凑月视图                                          |
+| `view` | `'month' \| 'compact' \| 'picker'` | `'month'` | 标准、紧凑或固定六周的选择器视图 |
+| `months-to-show` | `1 \| 2` | `1` | `picker` 视图显示的连续月份数 |
+| `range-highlight` | `CalendarRangeHighlight` | `undefined` | `picker` 视图的范围高亮。`start` 为起点，`end` 可省略，`preview: true` 表示预览结束日期 |
 | `events`                  | `readonly CalendarEvent[]`        | `[]`                                 | 按业务日期关联的日程                                      |
 | `week-starts-on`          | `CalendarWeekday`                 | `1`                                  | 周起始日，`0` 表示星期日，`6` 表示星期六                  |
 | `disabled-date`           | `(date: CalendarDate) => boolean` | `undefined`                          | 返回 `true` 禁止选择该日期                                |
@@ -79,6 +89,7 @@
 | `update:month`      | `month: CalendarMonth`                                    | 用户操作请求切换到不同月份                 |
 | `month-change`      | `month: CalendarMonth, source: CalendarMonthChangeSource` | 与 `update:month` 同时触发，并提供操作来源 |
 | `select`            | `date: CalendarDate`                                      | 激活可选日期，重复激活同一天也会触发       |
+| `date-preview` | `date: CalendarDate \| null` | 鼠标进入日期格或日期获得焦点时触发，目标不可选或鼠标离开日历时传入 `null` |
 
 `month-change` 的来源包括 `navigation`（上一月或下一月按钮）、`keyboard`（键盘操作跨月）、`today`（点击「今天」跨月）和 `select`（激活相邻月份日期）。点击「今天」会定位并聚焦今天，保留当前选中值。
 
@@ -87,6 +98,7 @@
 | 插槽        | 参数                 | 说明                                                 |
 | ----------- | -------------------- | ---------------------------------------------------- |
 | `date-cell` | `cell: CalendarCell` | 替换日期号下方的日程标签或圆点，保留日期号和选择行为 |
+| `header` | `scope: CalendarHeaderScope` | 替换每月的默认标题和导航。提供 `month`、`title`、从 0 开始的 `index`、面板总数 `count`、`hasPrevious`、`hasNext` 与 `previousMonth()`、`nextMonth()` |
 
 插槽直接接收日期格字段，例如 `#date-cell="{ date, events, selected }"`。
 
@@ -99,6 +111,13 @@
 | `selected`          | `boolean`                  | 是否为选中日期     |
 | `disabled`          | `boolean`                  | 是否禁止选中       |
 | `events`            | `readonly CalendarEvent[]` | 当天全部日程       |
+| `rangePart` | `'start' \| 'middle' \| 'end' \| 'single' \| undefined` | 日期在高亮范围中的位置，`single` 表示单日范围或尚未选择终点的起始日 |
+
+### 实例方法
+
+| 方法 | 返回值 | 说明 |
+| --- | --- | --- |
+| `focus()` | `Promise<void>` | 将焦点移到当前可见月份中的活动日期，可通过 `CalendarExpose` 为模板引用声明类型 |
 
 ### 日程数据
 
@@ -113,9 +132,10 @@
 
 | 按键                | 操作                                             |
 | ------------------- | ------------------------------------------------ |
-| Tab / Shift + Tab   | 进入或离开日期网格，网格内保留一个 Tab 停靠点    |
+| Tab / Shift + Tab   | 进入或离开日期网格，双月共用一个日期 Tab 停靠点 |
 | ← / →               | 移至上一天或下一天                               |
 | ↑ / ↓               | 移至上一周或下一周的同一列                       |
 | Home / End          | 移至当前周的第一天或最后一天                     |
 | Page Up / Page Down | 移至上一月或下一月的同一天，目标月不足时移至月底 |
+| Shift + Page Up / Page Down | `picker` 视图中移至上一年或下一年的同一天 |
 | Enter / Space       | 激活当前聚焦的可选日期                           |
