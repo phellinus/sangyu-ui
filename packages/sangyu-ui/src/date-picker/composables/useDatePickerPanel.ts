@@ -4,7 +4,10 @@ import { computed, nextTick, ref, shallowRef, type ComputedRef, type CSSProperti
 import type { CalendarDate, CalendarExpose, CalendarMonth } from '../../calendar';
 import { localToday, monthOf, offsetMonths } from '../../calendar/helpers';
 
-import { DUAL_PANEL_WIDTH, POPUP_GAP, VIEWPORT_GUTTER } from '../constants';
+import { useTheme } from '../../theme/context';
+import { DEFAULT_DATE_PICKER_DUAL_PANEL_WIDTH } from '../../theme/presets/components/date-picker';
+
+import { POPUP_GAP, VIEWPORT_GUTTER } from '../constants';
 
 /**
  * 定义弹层的日历与年月快捷选择页
@@ -30,17 +33,32 @@ interface PanelState extends PositionState {
 	chooseMonth: (month: CalendarMonth) => void;
 }
 
+const DUAL_PANEL_WIDTH_VARIABLE = '--sy-date-picker-dual-panel-width';
+
+function resolveDualPanelWidth(value?: string): number {
+	const cssValue = value?.trim();
+	if (!cssValue?.endsWith('px')) {
+		return DEFAULT_DATE_PICKER_DUAL_PANEL_WIDTH;
+	}
+
+	const width = Number(cssValue.slice(0, -2));
+	return Number.isFinite(width) && width > 0 ? width : DEFAULT_DATE_PICKER_DUAL_PANEL_WIDTH;
+}
+
 /**
- * 定位弹层
- * @param range
- * @param month
- * @returns
+ * 定位 DatePicker 弹层并按主题宽度计算显示月份数
+ * @param range 当前是否选择日期范围
+ * @param month 当前左侧可见月份
+ * @returns 弹层引用、定位样式与显示月份数
  */
 function positionPanel(range: ComputedRef<boolean>, month: Ref<CalendarMonth>): PositionState {
 	const anchor = ref<HTMLElement | null>(null);
 	const popup = ref<HTMLElement | null>(null);
-	const width = ref(0);
-	const { floatingStyles, isPositioned } = useFloating(anchor, popup, {
+	const available = ref(0);
+	const theme = useTheme();
+	const dualPanelWidth = computed(() => resolveDualPanelWidth(theme.variables.value[DUAL_PANEL_WIDTH_VARIABLE]));
+
+	const { floatingStyles: placementStyles, isPositioned } = useFloating(anchor, popup, {
 		strategy: 'fixed',
 		placement: 'bottom-start',
 		middleware: [
@@ -50,7 +68,7 @@ function positionPanel(range: ComputedRef<boolean>, month: Ref<CalendarMonth>): 
 			size({
 				padding: VIEWPORT_GUTTER,
 				apply({ availableWidth, availableHeight, elements }): void {
-					width.value = availableWidth;
+					available.value = availableWidth;
 					Object.assign(elements.floating.style, {
 						maxWidth: `${Math.max(0, availableWidth)}px`,
 						maxHeight: `${Math.max(0, availableHeight)}px`,
@@ -60,10 +78,18 @@ function positionPanel(range: ComputedRef<boolean>, month: Ref<CalendarMonth>): 
 		],
 		whileElementsMounted: autoUpdate,
 	});
+
 	const monthsToShow = computed<1 | 2>(() => {
 		const hasNext = offsetMonths(month.value + '-01', 1) !== null;
-		return range.value && width.value >= DUAL_PANEL_WIDTH && hasNext ? 2 : 1;
+		return range.value && hasNext && available.value >= dualPanelWidth.value ? 2 : 1;
 	});
+
+	const floatingStyles = computed<CSSProperties>(() => ({
+		...placementStyles.value,
+		// 弹层宽度和切换条件使用同一个经过校验的像素值
+		'--_sy-date-picker-effective-dual-width': `${dualPanelWidth.value}px`,
+	}));
+
 	return {
 		anchor,
 		popup,
